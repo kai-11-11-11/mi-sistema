@@ -58,7 +58,7 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
-DB_ENGINE = obtener_variable("DB_ENGINE", default="django.db.backends.mysql")
+DB_ENGINE = obtener_variable("DB_ENGINE", default="config.db_backends.mysql_compat")
 
 if DB_ENGINE == "django.db.backends.sqlite3":
     DATABASES = {

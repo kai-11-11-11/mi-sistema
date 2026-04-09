@@ -1,974 +1,974 @@
-[
-{
-  "model": "app_duenos.dueno",
-  "pk": 1,
-  "fields": {
-    "nombres": "Demo",
-    "apellidos": "Dueño",
-    "correo": "demo@waso.com",
-    "contrasena": "pbkdf2_sha256$1000000$QNJZB5dFVjDdXBzB1VU694$6vJlHlDaKqyL/chc5jo1/lMJuj+oOQmX2/gnAmdMp9A=",
-    "telefono": "77777777"
-  }
-},
-{
-  "model": "app_duenos.dueno",
-  "pk": 2,
-  "fields": {
-    "nombres": "Jeferson Joe",
-    "apellidos": "Medina Quispe",
-    "correo": "medinaquispejeferson@gmail.com",
-    "contrasena": "pbkdf2_sha256$1000000$HM6F1XPmyXFkXL1uDFGmye$8NaF57zVF1etpMIqRZmSQPA2rkfTJVXqHqMRn1Oy8Ko=",
-    "telefono": "78792216"
-  }
-},
-{
-  "model": "app_duenos.dueno",
-  "pk": 3,
-  "fields": {
-    "nombres": "Ariel alberto",
-    "apellidos": "Murga Ulo",
-    "correo": "murga12@gmail.com",
-    "contrasena": "pbkdf2_sha256$1000000$W0m6jocvmwkQeDieX83CeN$QwkrRWbftLuCeecCyNgcvAVJdN82dWOUWk9OXKNOlAY=",
-    "telefono": "78792216"
-  }
-},
-{
-  "model": "app_duenos.dueno",
-  "pk": 4,
-  "fields": {
-    "nombres": "leandro",
-    "apellidos": "cabrera",
-    "correo": "eldorado@gmail.com",
-    "contrasena": "pbkdf2_sha256$1000000$ZyBF5sif5XnT8ZADS5tt49$/0tu8ixuzu6O0zvlSJw5M2ggNLT1oV22946O7B0Ds6U=",
-    "telefono": "65684518"
-  }
-},
-{
-  "model": "app_discotecas.generomusical",
-  "pk": 1,
-  "fields": {
-    "nombre_genero": "Cumbia"
-  }
-},
-{
-  "model": "app_discotecas.generomusical",
-  "pk": 2,
-  "fields": {
-    "nombre_genero": "Reggaetón"
-  }
-},
-{
-  "model": "app_discotecas.generomusical",
-  "pk": 3,
-  "fields": {
-    "nombre_genero": "Electrónica"
-  }
-},
-{
-  "model": "app_discotecas.generomusical",
-  "pk": 4,
-  "fields": {
-    "nombre_genero": "Salsa"
-  }
-},
-{
-  "model": "app_discotecas.generomusical",
-  "pk": 5,
-  "fields": {
-    "nombre_genero": "Bachata"
-  }
-},
-{
-  "model": "app_discotecas.generomusical",
-  "pk": 6,
-  "fields": {
-    "nombre_genero": "Rock"
-  }
-},
-{
-  "model": "app_discotecas.generomusical",
-  "pk": 7,
-  "fields": {
-    "nombre_genero": "Pop latino"
-  }
-},
-{
-  "model": "app_discotecas.generomusical",
-  "pk": 8,
-  "fields": {
-    "nombre_genero": "Folclore fusión"
-  }
-},
-{
-  "model": "app_discotecas.generomusical",
-  "pk": 10,
-  "fields": {
-    "nombre_genero": "sanjuanito"
-  }
-},
-{
-  "model": "app_discotecas.discoteca",
-  "pk": 1,
-  "fields": {
-    "dueno": 1,
-    "nombre_discoteca": "Demo Club",
-    "url_logo": "",
-    "encuadre_logo_x": 50,
-    "encuadre_logo_y": 50,
-    "descripcion": "Discoteca de prueba",
-    "bebidas_ofrecidas": "",
-    "ciudad": "La Paz",
-    "zona": "Sopocachi",
-    "direccion": "Av. Demo 123",
-    "referencia_direccion": "",
-    "latitud": "-16.500000",
-    "longitud": "-68.150000",
-    "telefono_contacto": "",
-    "whatsapp_contacto": "",
-    "precio_entrada": "0.00",
-    "hora_apertura": null,
-    "hora_cierre": null
-  }
-},
-{
-  "model": "app_discotecas.discoteca",
-  "pk": 2,
-  "fields": {
-    "dueno": 2,
-    "nombre_discoteca": "Prada",
-    "url_logo": "/media/logos_discotecas/61b7mg3lo3l_ac_uf350350_ql80.jpg",
-    "encuadre_logo_x": 17,
-    "encuadre_logo_y": 0,
-    "descripcion": "la mejor discoteca",
-    "bebidas_ofrecidas": "",
-    "ciudad": "La paz",
-    "zona": "Discoteca Forum",
-    "direccion": "Discoteca Forum",
-    "referencia_direccion": "",
-    "latitud": "-16.511162",
-    "longitud": "-68.140668",
-    "telefono_contacto": "12121255",
-    "whatsapp_contacto": "12121255",
-    "precio_entrada": "20.00",
-    "hora_apertura": "20:18:00",
-    "hora_cierre": "09:49:00"
-  }
-},
-{
-  "model": "app_discotecas.discoteca",
-  "pk": 3,
-  "fields": {
-    "dueno": 3,
-    "nombre_discoteca": "Farandula",
-    "url_logo": "/media/logos_discotecas/62de686207d60d562c535855_online-checkin-guesttouch.jpeg",
-    "encuadre_logo_x": 50,
-    "encuadre_logo_y": 50,
-    "descripcion": "god",
-    "bebidas_ofrecidas": "",
-    "ciudad": "Carazinho",
-    "zona": "sopocachi",
-    "direccion": "Av. Pátria, 761",
-    "referencia_direccion": "Av. Pátria, 761",
-    "latitud": null,
-    "longitud": null,
-    "telefono_contacto": "59178792216",
-    "whatsapp_contacto": "59178792216",
-    "precio_entrada": "10.00",
-    "hora_apertura": "22:58:00",
-    "hora_cierre": "16:58:00"
-  }
-},
-{
-  "model": "app_discotecas.discoteca",
-  "pk": 4,
-  "fields": {
-    "dueno": 4,
-    "nombre_discoteca": "El dorado",
-    "url_logo": "/media/logos_discotecas/akusense-diffuse-reflection-photoelectric-sensor-economical-optical-photocell-touch-sensorjpg_300x300.avif",
-    "encuadre_logo_x": 71,
-    "encuadre_logo_y": 19,
-    "descripcion": "El dorado",
-    "bebidas_ofrecidas": "",
-    "ciudad": "El alto",
-    "zona": "Peña Show El Dorado",
-    "direccion": "Peña Show El Dorado",
-    "referencia_direccion": "Frente a la casa del folklore",
-    "latitud": "-16.506948",
-    "longitud": "-68.163354",
-    "telefono_contacto": "78792216",
-    "whatsapp_contacto": "78792216",
-    "precio_entrada": "0.00",
-    "hora_apertura": "16:00:00",
-    "hora_cierre": "03:00:00"
-  }
-},
-{
-  "model": "app_discotecas.discoteca",
-  "pk": 5,
-  "fields": {
-    "dueno": 4,
-    "nombre_discoteca": "Escorpion",
-    "url_logo": "/media/logos_discotecas/descarga.jpg",
-    "encuadre_logo_x": 37,
-    "encuadre_logo_y": 14,
-    "descripcion": "donde se defiende con la cola",
-    "bebidas_ofrecidas": "",
-    "ciudad": "El alto",
-    "zona": "12 de octubre",
-    "direccion": "Av franco valle, calle 1",
-    "referencia_direccion": "En el segundo piso del edifico apaza",
-    "latitud": null,
-    "longitud": null,
-    "telefono_contacto": "65684518",
-    "whatsapp_contacto": "65684518",
-    "precio_entrada": null,
-    "hora_apertura": "21:47:00",
-    "hora_cierre": "07:47:00"
-  }
-},
-{
-  "model": "app_discotecas.configuracionpaginadiscoteca",
-  "pk": 1,
-  "fields": {
-    "color_primario": "#0d6efd",
-    "color_secundario": "#198754",
-    "color_fondo": "#ffffff",
-    "color_texto": "#212529",
-    "estilo_borde": "redondeado",
-    "mostrar_eventos": true,
-    "mostrar_promociones": true,
-    "mostrar_galeria": true
-  }
-},
-{
-  "model": "app_discotecas.configuracionpaginadiscoteca",
-  "pk": 4,
-  "fields": {
-    "color_primario": "#fbff00",
-    "color_secundario": "#d69524",
-    "color_fondo": "#51a7a9",
-    "color_texto": "#272b30",
-    "estilo_borde": "suave",
-    "mostrar_eventos": true,
-    "mostrar_promociones": true,
-    "mostrar_galeria": true
-  }
-},
-{
-  "model": "app_discotecas.configuracionpaginadiscoteca",
-  "pk": 5,
-  "fields": {
-    "color_primario": "#0d6efd",
-    "color_secundario": "#10d177",
-    "color_fondo": "#ffffff",
-    "color_texto": "#212529",
-    "estilo_borde": "redondeado",
-    "mostrar_eventos": true,
-    "mostrar_promociones": true,
-    "mostrar_galeria": true
-  }
-},
-{
-  "model": "app_discotecas.configuracionpaginadiscoteca",
-  "pk": 3,
-  "fields": {
-    "color_primario": "#d5fd0d",
-    "color_secundario": "#59ff00",
-    "color_fondo": "#000000",
-    "color_texto": "#3a5e82",
-    "estilo_borde": "cuadrado",
-    "mostrar_eventos": true,
-    "mostrar_promociones": false,
-    "mostrar_galeria": false
-  }
-},
-{
-  "model": "app_discotecas.configuracionpaginadiscoteca",
-  "pk": 2,
-  "fields": {
-    "color_primario": "#555320",
-    "color_secundario": "#59a6ab",
-    "color_fondo": "#ffffff",
-    "color_texto": "#000000",
-    "estilo_borde": "redondeado",
-    "mostrar_eventos": true,
-    "mostrar_promociones": false,
-    "mostrar_galeria": true
-  }
-},
-{
-  "model": "app_discotecas.discotecageneromusical",
-  "pk": [
-    2,
-    5
-  ],
-  "fields": {
-    "discoteca": 2,
-    "genero_musical": 5
-  }
-},
-{
-  "model": "app_discotecas.discotecageneromusical",
-  "pk": [
-    2,
-    8
-  ],
-  "fields": {
-    "discoteca": 2,
-    "genero_musical": 8
-  }
-},
-{
-  "model": "app_discotecas.discotecageneromusical",
-  "pk": [
-    4,
-    1
-  ],
-  "fields": {
-    "discoteca": 4,
-    "genero_musical": 1
-  }
-},
-{
-  "model": "app_discotecas.discotecageneromusical",
-  "pk": [
-    4,
-    8
-  ],
-  "fields": {
-    "discoteca": 4,
-    "genero_musical": 8
-  }
-},
-{
-  "model": "app_discotecas.multimediadiscoteca",
-  "pk": 1,
-  "fields": {
-    "discoteca": 2,
-    "tipo_multimedia": "imagen",
-    "titulo_multimedia": "dj",
-    "url_multimedia": "/media/multimedia_discotecas/chatgpt-image-21-mar-2026-05_18_16-pm.png",
-    "es_portada": false,
-    "orden_visualizacion": 1
-  }
-},
-{
-  "model": "app_discotecas.multimediadiscoteca",
-  "pk": 2,
-  "fields": {
-    "discoteca": 2,
-    "tipo_multimedia": "video",
-    "titulo_multimedia": "musica",
-    "url_multimedia": "/media/multimedia_discotecas/grabacion-2026-03-21-185250.mp4",
-    "es_portada": false,
-    "orden_visualizacion": 4
-  }
-},
-{
-  "model": "app_discotecas.multimediadiscoteca",
-  "pk": 5,
-  "fields": {
-    "discoteca": 4,
-    "tipo_multimedia": "imagen",
-    "titulo_multimedia": "nuestro mambo",
-    "url_multimedia": "/media/multimedia_discotecas/istock-941779528-2.jpg",
-    "es_portada": false,
-    "orden_visualizacion": 1
-  }
-},
-{
-  "model": "app_eventos.evento",
-  "pk": 2,
-  "fields": {
-    "discoteca": 2,
-    "titulo_evento": "sasas",
-    "descripcion_evento": "asasas",
-    "fecha_hora_inicio": "2026-04-11T03:30:00Z",
-    "fecha_hora_fin": "2026-04-20T00:34:00Z",
-    "artista_invitado": "nikicajam",
-    "precio_evento": "200.00",
-    "url_imagen_evento": "/media/eventos/descarga-1.jpg"
-  }
-},
-{
-  "model": "app_eventos.evento",
-  "pk": 3,
-  "fields": {
-    "discoteca": 3,
-    "titulo_evento": "sasas",
-    "descripcion_evento": "god",
-    "fecha_hora_inicio": "2026-04-09T02:00:00Z",
-    "fecha_hora_fin": "2026-04-18T02:00:00Z",
-    "artista_invitado": "j balveln",
-    "precio_evento": "1200.00",
-    "url_imagen_evento": ""
-  }
-},
-{
-  "model": "app_eventos.evento",
-  "pk": 4,
-  "fields": {
-    "discoteca": 4,
-    "titulo_evento": "salsa",
-    "descripcion_evento": "noche de salsa",
-    "fecha_hora_inicio": "2026-04-07T01:40:00Z",
-    "fecha_hora_fin": "2026-04-17T01:40:00Z",
-    "artista_invitado": "don omar",
-    "precio_evento": "200.00",
-    "url_imagen_evento": "/media/eventos/un_perrito_con_un_smoking_con_manitas_de_bebe_acomodando_su_corbata-removebg-preview.png"
-  }
-},
-{
-  "model": "app_promociones.promocion",
-  "pk": 1,
-  "fields": {
-    "discoteca": 2,
-    "titulo_promocion": "bebidas",
-    "descripcion_promocion": "aasas4444asas",
-    "fecha_hora_inicio": "2026-04-04T00:29:00Z",
-    "fecha_hora_fin": "2026-04-05T00:29:00Z",
-    "url_imagen_promocion": ""
-  }
-},
-{
-  "model": "app_promociones.promocion",
-  "pk": 2,
-  "fields": {
-    "discoteca": 4,
-    "titulo_promocion": "2x1 terrians",
-    "descripcion_promocion": "terriasn",
-    "fecha_hora_inicio": "2026-04-07T01:41:00Z",
-    "fecha_hora_fin": "2026-04-18T01:41:00Z",
-    "url_imagen_promocion": "/media/promociones/descarga-1.jpg"
-  }
-},
-{
-  "model": "app_resenas.resena",
-  "pk": 1,
-  "fields": {
-    "discoteca": 1,
-    "apodo_visitante": "Visitante Demo",
-    "puntuacion_estrellas": 5,
-    "comentario_resena": "Muy buen ambiente",
-    "fecha_resena": "2026-04-03T21:45:38.519Z"
-  }
-},
-{
-  "model": "app_resenas.resena",
-  "pk": 2,
-  "fields": {
-    "discoteca": 2,
-    "apodo_visitante": "kaio",
-    "puntuacion_estrellas": 5,
-    "comentario_resena": "muy pesimo",
-    "fecha_resena": "2026-04-03T23:43:49.456Z"
-  }
-},
-{
-  "model": "app_resenas.resena",
-  "pk": 3,
-  "fields": {
-    "discoteca": 4,
-    "apodo_visitante": "PEPE",
-    "puntuacion_estrellas": 3,
-    "comentario_resena": "muy buena pero sucio",
-    "fecha_resena": "2026-04-07T01:49:08.637Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 1,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T21:42:32.289Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 2,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T21:45:38.567Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 3,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T21:45:53.243Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 4,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T22:13:57.379Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 5,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-03T22:17:14.843Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 6,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-03T22:22:11.082Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 7,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-03T22:23:03.726Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 8,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T22:37:51.813Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 9,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-03T22:41:44.658Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 10,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-03T22:42:24.537Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 11,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T22:51:05.482Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 12,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-03T22:52:04.559Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 13,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-03T22:53:02.144Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 14,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T23:04:38.489Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 15,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-03T23:08:23.964Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 16,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T23:09:00.531Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 17,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T23:23:43.618Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 18,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-03T23:34:18.516Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 19,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T23:40:16.964Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 20,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-03T23:43:21.241Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 21,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-03T23:43:49.533Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 22,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T23:52:15.314Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 23,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T23:52:44.388Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 24,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T23:54:19.917Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 25,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-03T23:54:20.214Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 26,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-03T23:55:53.709Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 27,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T00:00:43.727Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 28,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T00:00:43.860Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 29,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T00:02:07.438Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 30,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T00:03:05.496Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 31,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T00:03:48.599Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 32,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T00:04:29.824Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 33,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-04T00:13:23.674Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 34,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-04T00:13:23.832Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 35,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T00:13:27.527Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 36,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-04T00:13:50.259Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 37,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-04T00:13:50.403Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 38,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-04T00:17:09.387Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 39,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-04T00:17:09.567Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 40,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T00:30:40.048Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 41,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T00:50:14.074Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 42,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T00:51:20.236Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 43,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T00:54:59.540Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 44,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T01:54:15.325Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 45,
-  "fields": {
-    "discoteca": 3,
-    "fecha_visita": "2026-04-04T02:02:36.094Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 46,
-  "fields": {
-    "discoteca": 3,
-    "fecha_visita": "2026-04-04T02:03:25.617Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 47,
-  "fields": {
-    "discoteca": 3,
-    "fecha_visita": "2026-04-04T02:05:33.574Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 48,
-  "fields": {
-    "discoteca": 3,
-    "fecha_visita": "2026-04-04T02:07:46.429Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 49,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T02:19:52.552Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 50,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T02:22:11.016Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 51,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T02:24:37.705Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 52,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-04T02:39:44.960Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 53,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T02:39:53.967Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 54,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T02:41:18.112Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 55,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-04T02:42:10.188Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 56,
-  "fields": {
-    "discoteca": 2,
-    "fecha_visita": "2026-04-07T01:32:16.726Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 57,
-  "fields": {
-    "discoteca": 4,
-    "fecha_visita": "2026-04-07T01:42:19.099Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 58,
-  "fields": {
-    "discoteca": 3,
-    "fecha_visita": "2026-04-07T01:44:13.619Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 59,
-  "fields": {
-    "discoteca": 4,
-    "fecha_visita": "2026-04-07T01:44:33.194Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 60,
-  "fields": {
-    "discoteca": 4,
-    "fecha_visita": "2026-04-07T01:48:48.617Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 61,
-  "fields": {
-    "discoteca": 4,
-    "fecha_visita": "2026-04-07T01:49:08.707Z"
-  }
-},
-{
-  "model": "app_resenas.visitadiscoteca",
-  "pk": 62,
-  "fields": {
-    "discoteca": 1,
-    "fecha_visita": "2026-04-08T23:35:05.980Z"
-  }
-}
-]
+[
+{
+  "model": "app_duenos.dueno",
+  "pk": 1,
+  "fields": {
+    "nombres": "Demo",
+    "apellidos": "DueÃ±o",
+    "correo": "demo@waso.com",
+    "contrasena": "pbkdf2_sha256$1000000$QNJZB5dFVjDdXBzB1VU694$6vJlHlDaKqyL/chc5jo1/lMJuj+oOQmX2/gnAmdMp9A=",
+    "telefono": "77777777"
+  }
+},
+{
+  "model": "app_duenos.dueno",
+  "pk": 2,
+  "fields": {
+    "nombres": "Jeferson Joe",
+    "apellidos": "Medina Quispe",
+    "correo": "medinaquispejeferson@gmail.com",
+    "contrasena": "pbkdf2_sha256$1000000$HM6F1XPmyXFkXL1uDFGmye$8NaF57zVF1etpMIqRZmSQPA2rkfTJVXqHqMRn1Oy8Ko=",
+    "telefono": "78792216"
+  }
+},
+{
+  "model": "app_duenos.dueno",
+  "pk": 3,
+  "fields": {
+    "nombres": "Ariel alberto",
+    "apellidos": "Murga Ulo",
+    "correo": "murga12@gmail.com",
+    "contrasena": "pbkdf2_sha256$1000000$W0m6jocvmwkQeDieX83CeN$QwkrRWbftLuCeecCyNgcvAVJdN82dWOUWk9OXKNOlAY=",
+    "telefono": "78792216"
+  }
+},
+{
+  "model": "app_duenos.dueno",
+  "pk": 4,
+  "fields": {
+    "nombres": "leandro",
+    "apellidos": "cabrera",
+    "correo": "eldorado@gmail.com",
+    "contrasena": "pbkdf2_sha256$1000000$ZyBF5sif5XnT8ZADS5tt49$/0tu8ixuzu6O0zvlSJw5M2ggNLT1oV22946O7B0Ds6U=",
+    "telefono": "65684518"
+  }
+},
+{
+  "model": "app_discotecas.generomusical",
+  "pk": 1,
+  "fields": {
+    "nombre_genero": "Cumbia"
+  }
+},
+{
+  "model": "app_discotecas.generomusical",
+  "pk": 2,
+  "fields": {
+    "nombre_genero": "ReggaetÃ³n"
+  }
+},
+{
+  "model": "app_discotecas.generomusical",
+  "pk": 3,
+  "fields": {
+    "nombre_genero": "ElectrÃ³nica"
+  }
+},
+{
+  "model": "app_discotecas.generomusical",
+  "pk": 4,
+  "fields": {
+    "nombre_genero": "Salsa"
+  }
+},
+{
+  "model": "app_discotecas.generomusical",
+  "pk": 5,
+  "fields": {
+    "nombre_genero": "Bachata"
+  }
+},
+{
+  "model": "app_discotecas.generomusical",
+  "pk": 6,
+  "fields": {
+    "nombre_genero": "Rock"
+  }
+},
+{
+  "model": "app_discotecas.generomusical",
+  "pk": 7,
+  "fields": {
+    "nombre_genero": "Pop latino"
+  }
+},
+{
+  "model": "app_discotecas.generomusical",
+  "pk": 8,
+  "fields": {
+    "nombre_genero": "Folclore fusiÃ³n"
+  }
+},
+{
+  "model": "app_discotecas.generomusical",
+  "pk": 10,
+  "fields": {
+    "nombre_genero": "sanjuanito"
+  }
+},
+{
+  "model": "app_discotecas.discoteca",
+  "pk": 1,
+  "fields": {
+    "dueno": 1,
+    "nombre_discoteca": "Demo Club",
+    "url_logo": "",
+    "encuadre_logo_x": 50,
+    "encuadre_logo_y": 50,
+    "descripcion": "Discoteca de prueba",
+    "bebidas_ofrecidas": "",
+    "ciudad": "La Paz",
+    "zona": "Sopocachi",
+    "direccion": "Av. Demo 123",
+    "referencia_direccion": "",
+    "latitud": "-16.500000",
+    "longitud": "-68.150000",
+    "telefono_contacto": "",
+    "whatsapp_contacto": "",
+    "precio_entrada": "0.00",
+    "hora_apertura": null,
+    "hora_cierre": null
+  }
+},
+{
+  "model": "app_discotecas.discoteca",
+  "pk": 2,
+  "fields": {
+    "dueno": 2,
+    "nombre_discoteca": "Prada",
+    "url_logo": "/media/logos_discotecas/61b7mg3lo3l_ac_uf350350_ql80.jpg",
+    "encuadre_logo_x": 17,
+    "encuadre_logo_y": 0,
+    "descripcion": "la mejor discoteca",
+    "bebidas_ofrecidas": "",
+    "ciudad": "La paz",
+    "zona": "Discoteca Forum",
+    "direccion": "Discoteca Forum",
+    "referencia_direccion": "",
+    "latitud": "-16.511162",
+    "longitud": "-68.140668",
+    "telefono_contacto": "12121255",
+    "whatsapp_contacto": "12121255",
+    "precio_entrada": "20.00",
+    "hora_apertura": "20:18:00",
+    "hora_cierre": "09:49:00"
+  }
+},
+{
+  "model": "app_discotecas.discoteca",
+  "pk": 3,
+  "fields": {
+    "dueno": 3,
+    "nombre_discoteca": "Farandula",
+    "url_logo": "/media/logos_discotecas/62de686207d60d562c535855_online-checkin-guesttouch.jpeg",
+    "encuadre_logo_x": 50,
+    "encuadre_logo_y": 50,
+    "descripcion": "god",
+    "bebidas_ofrecidas": "",
+    "ciudad": "Carazinho",
+    "zona": "sopocachi",
+    "direccion": "Av. PÃ¡tria, 761",
+    "referencia_direccion": "Av. PÃ¡tria, 761",
+    "latitud": null,
+    "longitud": null,
+    "telefono_contacto": "59178792216",
+    "whatsapp_contacto": "59178792216",
+    "precio_entrada": "10.00",
+    "hora_apertura": "22:58:00",
+    "hora_cierre": "16:58:00"
+  }
+},
+{
+  "model": "app_discotecas.discoteca",
+  "pk": 4,
+  "fields": {
+    "dueno": 4,
+    "nombre_discoteca": "El dorado",
+    "url_logo": "/media/logos_discotecas/akusense-diffuse-reflection-photoelectric-sensor-economical-optical-photocell-touch-sensorjpg_300x300.avif",
+    "encuadre_logo_x": 71,
+    "encuadre_logo_y": 19,
+    "descripcion": "El dorado",
+    "bebidas_ofrecidas": "",
+    "ciudad": "El alto",
+    "zona": "PeÃ±a Show El Dorado",
+    "direccion": "PeÃ±a Show El Dorado",
+    "referencia_direccion": "Frente a la casa del folklore",
+    "latitud": "-16.506948",
+    "longitud": "-68.163354",
+    "telefono_contacto": "78792216",
+    "whatsapp_contacto": "78792216",
+    "precio_entrada": "0.00",
+    "hora_apertura": "16:00:00",
+    "hora_cierre": "03:00:00"
+  }
+},
+{
+  "model": "app_discotecas.discoteca",
+  "pk": 5,
+  "fields": {
+    "dueno": 4,
+    "nombre_discoteca": "Escorpion",
+    "url_logo": "/media/logos_discotecas/descarga.jpg",
+    "encuadre_logo_x": 37,
+    "encuadre_logo_y": 14,
+    "descripcion": "donde se defiende con la cola",
+    "bebidas_ofrecidas": "",
+    "ciudad": "El alto",
+    "zona": "12 de octubre",
+    "direccion": "Av franco valle, calle 1",
+    "referencia_direccion": "En el segundo piso del edifico apaza",
+    "latitud": null,
+    "longitud": null,
+    "telefono_contacto": "65684518",
+    "whatsapp_contacto": "65684518",
+    "precio_entrada": null,
+    "hora_apertura": "21:47:00",
+    "hora_cierre": "07:47:00"
+  }
+},
+{
+  "model": "app_discotecas.configuracionpaginadiscoteca",
+  "pk": 1,
+  "fields": {
+    "color_primario": "#0d6efd",
+    "color_secundario": "#198754",
+    "color_fondo": "#ffffff",
+    "color_texto": "#212529",
+    "estilo_borde": "redondeado",
+    "mostrar_eventos": true,
+    "mostrar_promociones": true,
+    "mostrar_galeria": true
+  }
+},
+{
+  "model": "app_discotecas.configuracionpaginadiscoteca",
+  "pk": 4,
+  "fields": {
+    "color_primario": "#fbff00",
+    "color_secundario": "#d69524",
+    "color_fondo": "#51a7a9",
+    "color_texto": "#272b30",
+    "estilo_borde": "suave",
+    "mostrar_eventos": true,
+    "mostrar_promociones": true,
+    "mostrar_galeria": true
+  }
+},
+{
+  "model": "app_discotecas.configuracionpaginadiscoteca",
+  "pk": 5,
+  "fields": {
+    "color_primario": "#0d6efd",
+    "color_secundario": "#10d177",
+    "color_fondo": "#ffffff",
+    "color_texto": "#212529",
+    "estilo_borde": "redondeado",
+    "mostrar_eventos": true,
+    "mostrar_promociones": true,
+    "mostrar_galeria": true
+  }
+},
+{
+  "model": "app_discotecas.configuracionpaginadiscoteca",
+  "pk": 3,
+  "fields": {
+    "color_primario": "#d5fd0d",
+    "color_secundario": "#59ff00",
+    "color_fondo": "#000000",
+    "color_texto": "#3a5e82",
+    "estilo_borde": "cuadrado",
+    "mostrar_eventos": true,
+    "mostrar_promociones": false,
+    "mostrar_galeria": false
+  }
+},
+{
+  "model": "app_discotecas.configuracionpaginadiscoteca",
+  "pk": 2,
+  "fields": {
+    "color_primario": "#555320",
+    "color_secundario": "#59a6ab",
+    "color_fondo": "#ffffff",
+    "color_texto": "#000000",
+    "estilo_borde": "redondeado",
+    "mostrar_eventos": true,
+    "mostrar_promociones": false,
+    "mostrar_galeria": true
+  }
+},
+{
+  "model": "app_discotecas.discotecageneromusical",
+  "pk": [
+    2,
+    5
+  ],
+  "fields": {
+    "discoteca": 2,
+    "genero_musical": 5
+  }
+},
+{
+  "model": "app_discotecas.discotecageneromusical",
+  "pk": [
+    2,
+    8
+  ],
+  "fields": {
+    "discoteca": 2,
+    "genero_musical": 8
+  }
+},
+{
+  "model": "app_discotecas.discotecageneromusical",
+  "pk": [
+    4,
+    1
+  ],
+  "fields": {
+    "discoteca": 4,
+    "genero_musical": 1
+  }
+},
+{
+  "model": "app_discotecas.discotecageneromusical",
+  "pk": [
+    4,
+    8
+  ],
+  "fields": {
+    "discoteca": 4,
+    "genero_musical": 8
+  }
+},
+{
+  "model": "app_discotecas.multimediadiscoteca",
+  "pk": 1,
+  "fields": {
+    "discoteca": 2,
+    "tipo_multimedia": "imagen",
+    "titulo_multimedia": "dj",
+    "url_multimedia": "/media/multimedia_discotecas/chatgpt-image-21-mar-2026-05_18_16-pm.png",
+    "es_portada": false,
+    "orden_visualizacion": 1
+  }
+},
+{
+  "model": "app_discotecas.multimediadiscoteca",
+  "pk": 2,
+  "fields": {
+    "discoteca": 2,
+    "tipo_multimedia": "video",
+    "titulo_multimedia": "musica",
+    "url_multimedia": "/media/multimedia_discotecas/grabacion-2026-03-21-185250.mp4",
+    "es_portada": false,
+    "orden_visualizacion": 4
+  }
+},
+{
+  "model": "app_discotecas.multimediadiscoteca",
+  "pk": 5,
+  "fields": {
+    "discoteca": 4,
+    "tipo_multimedia": "imagen",
+    "titulo_multimedia": "nuestro mambo",
+    "url_multimedia": "/media/multimedia_discotecas/istock-941779528-2.jpg",
+    "es_portada": false,
+    "orden_visualizacion": 1
+  }
+},
+{
+  "model": "app_eventos.evento",
+  "pk": 2,
+  "fields": {
+    "discoteca": 2,
+    "titulo_evento": "sasas",
+    "descripcion_evento": "asasas",
+    "fecha_hora_inicio": "2026-04-11T03:30:00Z",
+    "fecha_hora_fin": "2026-04-20T00:34:00Z",
+    "artista_invitado": "nikicajam",
+    "precio_evento": "200.00",
+    "url_imagen_evento": "/media/eventos/descarga-1.jpg"
+  }
+},
+{
+  "model": "app_eventos.evento",
+  "pk": 3,
+  "fields": {
+    "discoteca": 3,
+    "titulo_evento": "sasas",
+    "descripcion_evento": "god",
+    "fecha_hora_inicio": "2026-04-09T02:00:00Z",
+    "fecha_hora_fin": "2026-04-18T02:00:00Z",
+    "artista_invitado": "j balveln",
+    "precio_evento": "1200.00",
+    "url_imagen_evento": ""
+  }
+},
+{
+  "model": "app_eventos.evento",
+  "pk": 4,
+  "fields": {
+    "discoteca": 4,
+    "titulo_evento": "salsa",
+    "descripcion_evento": "noche de salsa",
+    "fecha_hora_inicio": "2026-04-07T01:40:00Z",
+    "fecha_hora_fin": "2026-04-17T01:40:00Z",
+    "artista_invitado": "don omar",
+    "precio_evento": "200.00",
+    "url_imagen_evento": "/media/eventos/un_perrito_con_un_smoking_con_manitas_de_bebe_acomodando_su_corbata-removebg-preview.png"
+  }
+},
+{
+  "model": "app_promociones.promocion",
+  "pk": 1,
+  "fields": {
+    "discoteca": 2,
+    "titulo_promocion": "bebidas",
+    "descripcion_promocion": "aasas4444asas",
+    "fecha_hora_inicio": "2026-04-04T00:29:00Z",
+    "fecha_hora_fin": "2026-04-05T00:29:00Z",
+    "url_imagen_promocion": ""
+  }
+},
+{
+  "model": "app_promociones.promocion",
+  "pk": 2,
+  "fields": {
+    "discoteca": 4,
+    "titulo_promocion": "2x1 terrians",
+    "descripcion_promocion": "terriasn",
+    "fecha_hora_inicio": "2026-04-07T01:41:00Z",
+    "fecha_hora_fin": "2026-04-18T01:41:00Z",
+    "url_imagen_promocion": "/media/promociones/descarga-1.jpg"
+  }
+},
+{
+  "model": "app_resenas.resena",
+  "pk": 1,
+  "fields": {
+    "discoteca": 1,
+    "apodo_visitante": "Visitante Demo",
+    "puntuacion_estrellas": 5,
+    "comentario_resena": "Muy buen ambiente",
+    "fecha_resena": "2026-04-03T21:45:38.519Z"
+  }
+},
+{
+  "model": "app_resenas.resena",
+  "pk": 2,
+  "fields": {
+    "discoteca": 2,
+    "apodo_visitante": "kaio",
+    "puntuacion_estrellas": 5,
+    "comentario_resena": "muy pesimo",
+    "fecha_resena": "2026-04-03T23:43:49.456Z"
+  }
+},
+{
+  "model": "app_resenas.resena",
+  "pk": 3,
+  "fields": {
+    "discoteca": 4,
+    "apodo_visitante": "PEPE",
+    "puntuacion_estrellas": 3,
+    "comentario_resena": "muy buena pero sucio",
+    "fecha_resena": "2026-04-07T01:49:08.637Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 1,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T21:42:32.289Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 2,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T21:45:38.567Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 3,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T21:45:53.243Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 4,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T22:13:57.379Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 5,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-03T22:17:14.843Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 6,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-03T22:22:11.082Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 7,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-03T22:23:03.726Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 8,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T22:37:51.813Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 9,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-03T22:41:44.658Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 10,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-03T22:42:24.537Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 11,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T22:51:05.482Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 12,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-03T22:52:04.559Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 13,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-03T22:53:02.144Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 14,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T23:04:38.489Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 15,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-03T23:08:23.964Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 16,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T23:09:00.531Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 17,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T23:23:43.618Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 18,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-03T23:34:18.516Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 19,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T23:40:16.964Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 20,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-03T23:43:21.241Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 21,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-03T23:43:49.533Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 22,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T23:52:15.314Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 23,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T23:52:44.388Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 24,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T23:54:19.917Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 25,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-03T23:54:20.214Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 26,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-03T23:55:53.709Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 27,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T00:00:43.727Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 28,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T00:00:43.860Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 29,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T00:02:07.438Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 30,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T00:03:05.496Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 31,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T00:03:48.599Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 32,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T00:04:29.824Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 33,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-04T00:13:23.674Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 34,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-04T00:13:23.832Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 35,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T00:13:27.527Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 36,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-04T00:13:50.259Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 37,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-04T00:13:50.403Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 38,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-04T00:17:09.387Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 39,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-04T00:17:09.567Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 40,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T00:30:40.048Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 41,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T00:50:14.074Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 42,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T00:51:20.236Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 43,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T00:54:59.540Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 44,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T01:54:15.325Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 45,
+  "fields": {
+    "discoteca": 3,
+    "fecha_visita": "2026-04-04T02:02:36.094Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 46,
+  "fields": {
+    "discoteca": 3,
+    "fecha_visita": "2026-04-04T02:03:25.617Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 47,
+  "fields": {
+    "discoteca": 3,
+    "fecha_visita": "2026-04-04T02:05:33.574Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 48,
+  "fields": {
+    "discoteca": 3,
+    "fecha_visita": "2026-04-04T02:07:46.429Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 49,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T02:19:52.552Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 50,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T02:22:11.016Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 51,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T02:24:37.705Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 52,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-04T02:39:44.960Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 53,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T02:39:53.967Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 54,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T02:41:18.112Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 55,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-04T02:42:10.188Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 56,
+  "fields": {
+    "discoteca": 2,
+    "fecha_visita": "2026-04-07T01:32:16.726Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 57,
+  "fields": {
+    "discoteca": 4,
+    "fecha_visita": "2026-04-07T01:42:19.099Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 58,
+  "fields": {
+    "discoteca": 3,
+    "fecha_visita": "2026-04-07T01:44:13.619Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 59,
+  "fields": {
+    "discoteca": 4,
+    "fecha_visita": "2026-04-07T01:44:33.194Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 60,
+  "fields": {
+    "discoteca": 4,
+    "fecha_visita": "2026-04-07T01:48:48.617Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 61,
+  "fields": {
+    "discoteca": 4,
+    "fecha_visita": "2026-04-07T01:49:08.707Z"
+  }
+},
+{
+  "model": "app_resenas.visitadiscoteca",
+  "pk": 62,
+  "fields": {
+    "discoteca": 1,
+    "fecha_visita": "2026-04-08T23:35:05.980Z"
+  }
+}
+]
