@@ -1,0 +1,11 @@
+.venv/
+.deps/
+deps_local/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+staticfiles/
+media/
+db.sqlite3

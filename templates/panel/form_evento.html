@@ -1,0 +1,33 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Evento | Panel WASO{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-8">
+                <div class="card tarjeta-metrica">
+                    <div class="card-body p-4">
+                        <h1 class="h3 fw-bold mb-3">{% if evento %}Editar evento{% else %}Nuevo evento{% endif %}</h1>
+                        {% if evento and evento.url_imagen_evento %}
+                            <div class="mb-4">
+                                <div class="small text-muted mb-2">Imagen actual del evento</div>
+                                <img src="{{ evento.url_imagen_evento }}" alt="{{ evento.titulo_evento }}" class="img-fluid rounded-4 sombra-suave vista-previa-formulario">
+                            </div>
+                        {% endif %}
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {% include "componentes/formulario_seccionado.html" with formulario=formulario %}
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary" type="submit">Guardar evento</button>
+                                <a class="btn btn-outline-secondary" href="{% url 'panel:detalle_discoteca' discoteca.id_discoteca %}">Volver</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

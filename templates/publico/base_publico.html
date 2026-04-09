@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body_class %}bg-light{% endblock %}
+
+{% block navegacion %}
+    {% include "componentes/navbar_publica.html" %}
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/experiencia_publica.js' %}"></script>
+{% endblock %}

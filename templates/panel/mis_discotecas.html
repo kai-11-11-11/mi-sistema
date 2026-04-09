@@ -1,0 +1,63 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Mis discotecas | Panel WASO{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container">
+        <div class="panel-listado-header mb-4">
+            <div>
+                <span class="section-kicker">Gestion principal</span>
+                <h1 class="mb-2">Mis discotecas</h1>
+                <p class="text-muted mb-0">Administra, edita o elimina las discotecas que pertenecen a tu cuenta.</p>
+            </div>
+            <a class="btn btn-primary btn-lg rounded-pill px-4" href="{% url 'panel:crear_discoteca' %}">Nueva discoteca</a>
+        </div>
+
+        <div class="row g-4">
+            {% for discoteca in discotecas %}
+                <div class="col-md-6 col-xl-4">
+                    <article class="panel-discoteca-card h-100">
+                        <div
+                            class="panel-discoteca-card__hero"
+                            style="
+                                --logo-focus-x: {{ discoteca.encuadre_logo_x|default:50 }}%;
+                                --logo-focus-y: {{ discoteca.encuadre_logo_y|default:50 }}%;
+                            "
+                        >
+                            {% if discoteca.url_logo %}
+                                <img src="{{ discoteca.url_logo }}" alt="{{ discoteca.nombre_discoteca }}">
+                            {% else %}
+                                <div class="panel-discoteca-card__fallback">{{ discoteca.nombre_discoteca|slice:":1" }}</div>
+                            {% endif %}
+                            <div class="panel-discoteca-card__badges">
+                                <span>{{ discoteca.ciudad }}</span>
+                                <span>{{ discoteca.zona }}</span>
+                            </div>
+                        </div>
+                        <div class="panel-discoteca-card__body">
+                            <h2>{{ discoteca.nombre_discoteca }}</h2>
+                            <p>{{ discoteca.descripcion|default:"Aun no se cargo una descripcion para esta discoteca."|truncatechars:130 }}</p>
+                            <div class="panel-discoteca-card__stats">
+                                <span>{{ discoteca.total_eventos }} eventos</span>
+                                <span>{{ discoteca.total_promociones }} promos</span>
+                                <span>{{ discoteca.total_multimedia }} multimedia</span>
+                                <span>{{ discoteca.total_visitas }} visitas</span>
+                            </div>
+                            <div class="panel-discoteca-card__actions">
+                                <a class="btn btn-primary btn-sm rounded-pill px-3" href="{% url 'panel:detalle_discoteca' discoteca.id_discoteca %}">Abrir panel</a>
+                                <a class="btn btn-outline-secondary btn-sm rounded-pill px-3" href="{% url 'panel:editar_discoteca' discoteca.id_discoteca %}">Editar</a>
+                                <a class="btn btn-outline-danger btn-sm rounded-pill px-3" href="{% url 'panel:eliminar_discoteca' discoteca.id_discoteca %}">Eliminar</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="ambient-empty">Aun no registraste ninguna discoteca.</div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

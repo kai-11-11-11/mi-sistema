@@ -1,0 +1,102 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Multimedia | Panel WASO{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-xl-7">
+                <div class="card tarjeta-metrica border-0">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="mb-4">
+                            <span class="section-kicker">Galeria de evidencia</span>
+                            <h1 class="h2 fw-bold mt-2 mb-2">{% if multimedia %}Editar multimedia{% else %}Nuevo recurso multimedia{% endif %}</h1>
+                            <p class="text-muted mb-0">
+                                Esta seccion muestra al visitante como se ve realmente la discoteca:
+                                pista, DJ, ambiente, luces, barra y momentos que le dan confianza para asistir.
+                            </p>
+                        </div>
+
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {% include "componentes/formulario_seccionado.html" with formulario=formulario %}
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-primary btn-lg rounded-pill px-4" type="submit">Guardar multimedia</button>
+                                <a class="btn btn-outline-secondary rounded-pill px-4" href="{% url 'panel:detalle_discoteca' discoteca.id_discoteca %}">Volver</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-5">
+                <div class="catalogo-crear-card mb-4">
+                    <span class="section-kicker">Guia visual</span>
+                    <h3>Que tipo de multimedia conviene subir</h3>
+                    <ul class="catalogo-beneficios-lista mb-0">
+                        <li>Fotos de la pista, escenario, barra o zona VIP.</li>
+                        <li>Videos cortos donde se vea movimiento, luces o DJ.</li>
+                        <li>Imagenes de eventos reales para dar confianza al visitante.</li>
+                        <li>Una portada fuerte que represente la mejor cara del local.</li>
+                    </ul>
+                </div>
+
+                {% if multimedia and multimedia.url_multimedia %}
+                    <div class="catalogo-crear-card">
+                        <span class="section-kicker">Vista actual</span>
+                        <h3>{{ multimedia.titulo_multimedia }}</h3>
+                        <p>Asi se esta mostrando actualmente este recurso dentro de la pagina publica.</p>
+                        {% if multimedia.tipo_multimedia == 'imagen' %}
+                            <img src="{{ multimedia.url_multimedia }}" alt="{{ multimedia.titulo_multimedia }}" class="img-fluid rounded-4 sombra-suave vista-previa-formulario w-100">
+                        {% elif multimedia.es_video_embed %}
+                            <div class="ratio ratio-16x9 rounded-4 overflow-hidden sombra-suave">
+                                <iframe src="{{ multimedia.url_multimedia }}" title="{{ multimedia.titulo_multimedia }}" allowfullscreen></iframe>
+                            </div>
+                        {% else %}
+                            <video class="w-100 rounded-4 sombra-suave" controls>
+                                <source src="{{ multimedia.url_multimedia }}">
+                            </video>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div class="catalogo-crear-card">
+                        <span class="section-kicker">Consejo WASO</span>
+                        <h3>Piensa esta seccion como prueba social</h3>
+                        <p class="mb-0">
+                            Si el visitante ve imagenes o videos reales del ambiente, la experiencia se vuelve
+                            mas creible, mas atractiva y mucho mas facil de elegir.
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (() => {
+        const campoTipo = document.getElementById("id_tipo_multimedia");
+        const campoArchivo = document.getElementById("id_archivo_multimedia");
+
+        if (!campoTipo || !campoArchivo) {
+            return;
+        }
+
+        const tiposAceptados = {
+            imagen: "image/*,.jpg,.jpeg,.png,.webp,.gif,.avif,.svg",
+            video: "video/*,.mp4,.webm,.ogg,.mov,.m4v",
+        };
+
+        const sincronizarAceptados = () => {
+            const tipo = campoTipo.value === "video" ? "video" : "imagen";
+            campoArchivo.setAttribute("accept", tiposAceptados[tipo]);
+        };
+
+        campoTipo.addEventListener("change", sincronizarAceptados);
+        sincronizarAceptados();
+    })();
+</script>
+{% endblock %}

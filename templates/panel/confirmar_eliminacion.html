@@ -1,0 +1,68 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Confirmar eliminacion | Panel WASO{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-9">
+                <div class="panel-danger-shell">
+                    <div class="row g-4 align-items-stretch">
+                        <div class="col-lg-5">
+                            <div class="panel-danger-aside h-100">
+                                <span class="section-kicker section-kicker--light">Accion sensible</span>
+                                <h1>{{ titulo_confirmacion|default:"Confirmar eliminacion" }}</h1>
+                                <p>{{ mensaje_confirmacion|default:"Estas a punto de eliminar este elemento del sistema." }}</p>
+
+                                <div class="panel-danger-object">
+                                    <small>{{ tipo_objeto|title }}</small>
+                                    <strong>{{ objeto }}</strong>
+                                </div>
+
+                                {% if impacto_eliminacion %}
+                                    <div class="panel-danger-impacto">
+                                        {% for item in impacto_eliminacion %}
+                                            <article>
+                                                <span>{{ item.etiqueta }}</span>
+                                                <strong>{{ item.cantidad }}</strong>
+                                            </article>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="panel-danger-card h-100">
+                                <span class="section-kicker">Confirmacion</span>
+                                <h2>Revisa antes de continuar</h2>
+                                <p class="text-muted">
+                                    {% if formulario_confirmacion %}
+                                        Para evitar eliminaciones accidentales, escribe el nombre exacto del elemento.
+                                    {% else %}
+                                        Esta accion es inmediata y no se puede deshacer desde el panel.
+                                    {% endif %}
+                                </p>
+
+                                <form method="post">
+                                    {% csrf_token %}
+                                    {% if formulario_confirmacion %}
+                                        {% include "componentes/formulario.html" with formulario=formulario_confirmacion %}
+                                        <div class="panel-danger-tip">
+                                            Debes escribir exactamente: <strong>{{ texto_confirmacion }}</strong>
+                                        </div>
+                                    {% endif %}
+                                    <div class="d-flex flex-wrap gap-3 mt-4">
+                                        <button class="btn btn-danger btn-lg" type="submit">Si, eliminar ahora</button>
+                                        <a class="btn btn-outline-secondary btn-lg" href="{{ url_cancelar|default:'javascript:history.back()' }}">Cancelar</a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

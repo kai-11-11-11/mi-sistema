@@ -1,0 +1,54 @@
+{% extends "publico/base_publico.html" %}
+
+{% block title %}Ingreso de dueno | WASO LA NOCHE{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+    <div class="container">
+        <div class="row g-4 align-items-stretch justify-content-center">
+            <div class="col-lg-5" data-reveal="up">
+                <div class="auth-showcase">
+                    <span class="section-kicker">Panel de dueno</span>
+                    <h1>Administra tu discoteca con una entrada clara, moderna y directa.</h1>
+                    <p>
+                        Desde aqui controlas la pagina publica, eventos, promociones, multimedia y reportes
+                        sin salir del mismo sistema.
+                    </p>
+                    <div class="auth-showcase__list">
+                        <article>
+                            <strong>Una sola cuenta</strong>
+                            <span>Gestiona una o varias discotecas desde el mismo panel privado.</span>
+                        </article>
+                        <article>
+                            <strong>Experiencia conectada</strong>
+                            <span>Lo que actualizas en el panel impacta directamente en la vitrina del visitante.</span>
+                        </article>
+                        <article>
+                            <strong>Recuperacion incluida</strong>
+                            <span>Si olvidas tu acceso, puedes verificar tu cuenta y cambiar la contrasena.</span>
+                        </article>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5" data-reveal="up">
+                <div class="auth-card">
+                    <span class="section-kicker">Acceso seguro</span>
+                    <h2>Ingreso de dueno</h2>
+                    <p class="text-muted">
+                        Accede al panel para administrar tus discotecas, eventos, promociones y reportes.
+                    </p>
+                    <form method="post">
+                        {% csrf_token %}
+                        {% include "componentes/formulario.html" with formulario=formulario %}
+                        <button class="btn btn-dorado w-100 btn-lg" type="submit">Iniciar sesion</button>
+                    </form>
+                    <div class="auth-links-row">
+                        <a href="{% url 'duenos:olvide_contrasena' %}">Olvide mi contrasena</a>
+                        <a href="{% url 'duenos:registro' %}">Crear cuenta de dueno</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

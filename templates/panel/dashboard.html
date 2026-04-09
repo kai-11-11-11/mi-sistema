@@ -1,0 +1,106 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Dashboard | Panel WASO{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h1 class="h2 fw-bold mb-1">Dashboard del dueño</h1>
+                <p class="text-muted mb-0">Resumen general de tus discotecas, eventos, promociones, visitas y reseñas.</p>
+            </div>
+            <a class="btn btn-primary" href="{% url 'panel:crear_discoteca' %}">Nueva discoteca</a>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card tarjeta-metrica">
+                    <div class="card-body">
+                        <div class="text-muted small">Total de discotecas</div>
+                        <div class="display-6 fw-bold">{{ total_discotecas }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card tarjeta-metrica">
+                    <div class="card-body">
+                        <div class="text-muted small">Discoteca más visitada</div>
+                        <div class="h4 fw-bold mb-1">{{ discoteca_mas_visitada.nombre_discoteca|default:"Sin datos" }}</div>
+                        <div class="small text-muted">
+                            {% if discoteca_mas_visitada %}{{ discoteca_mas_visitada.total_visitas }} visitas{% else %}Registra visitas públicas para verla aquí.{% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card tarjeta-metrica">
+                    <div class="card-body">
+                        <div class="text-muted small">Ranking activo</div>
+                        <div class="h4 fw-bold mb-1">{{ ranking|length }}</div>
+                        <div class="small text-muted">Discotecas ordenadas por visitas.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card tarjeta-metrica mb-4">
+            <div class="card-body">
+                <h2 class="h5 fw-bold mb-3">Reporte por discoteca</h2>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Discoteca</th>
+                                <th>Eventos</th>
+                                <th>Promociones</th>
+                                <th>Promedio estrellas</th>
+                                <th>Reseñas</th>
+                                <th>Visitas</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for discoteca in discotecas_con_metricas %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ discoteca.nombre_discoteca }}</strong><br>
+                                        <span class="small text-muted">{{ discoteca.ciudad }} | {{ discoteca.zona }}</span>
+                                    </td>
+                                    <td>{{ discoteca.total_eventos }}</td>
+                                    <td>{{ discoteca.total_promociones }}</td>
+                                    <td>{{ discoteca.promedio_calificacion|floatformat:1 }}</td>
+                                    <td>{{ discoteca.total_resenas }}</td>
+                                    <td>{{ discoteca.total_visitas }}</td>
+                                    <td><a class="btn btn-sm btn-outline-primary" href="{% url 'panel:detalle_discoteca' discoteca.id_discoteca %}">Gestionar</a></td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted">Todavía no tienes discotecas registradas.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card tarjeta-metrica">
+            <div class="card-body">
+                <h2 class="h5 fw-bold mb-3">Ranking por visitas</h2>
+                <ol class="mb-0">
+                    {% for discoteca in ranking %}
+                        <li class="mb-2">
+                            <strong>{{ discoteca.nombre_discoteca }}</strong>
+                            <span class="text-muted">({{ discoteca.total_visitas }} visitas)</span>
+                        </li>
+                    {% empty %}
+                        <li class="text-muted">No hay visitas registradas todavía.</li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,210 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}{{ discoteca.nombre_discoteca }} | Panel WASO{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container">
+        <div class="panel-hero-discoteca p-4 p-lg-5 mb-4">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-8">
+                    <h1 class="display-6 fw-bold mb-2">{{ discoteca.nombre_discoteca }}</h1>
+                    <p class="mb-3">{{ discoteca.ciudad }} | {{ discoteca.zona }} | {{ discoteca.direccion }}</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-warning btn-sm" href="{% url 'publico:detalle_discoteca' discoteca.id_discoteca %}">Ver página pública</a>
+                        <a class="btn btn-outline-light btn-sm" href="{% url 'panel:editar_discoteca' discoteca.id_discoteca %}">Editar datos</a>
+                        <a class="btn btn-outline-light btn-sm" href="{% url 'panel:configuracion_discoteca' discoteca.id_discoteca %}">Personalización</a>
+                        <a class="btn btn-outline-light btn-sm" href="{% url 'panel:generos_discoteca' discoteca.id_discoteca %}">Géneros</a>
+                        <a class="btn btn-outline-light btn-sm" href="{% url 'panel:tipos_bebida_discoteca' discoteca.id_discoteca %}">Barra</a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="row g-2 text-center">
+                        <div class="col-4">
+                            <div class="bg-dark bg-opacity-25 rounded-3 p-3">
+                                <div class="h4 mb-0">{{ eventos|length }}</div>
+                                <div class="small">Eventos</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="bg-dark bg-opacity-25 rounded-3 p-3">
+                                <div class="h4 mb-0">{{ promociones|length }}</div>
+                                <div class="small">Promos</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="bg-dark bg-opacity-25 rounded-3 p-3">
+                                <div class="h4 mb-0">{{ total_visitas }}</div>
+                                <div class="small">Visitas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card tarjeta-metrica">
+                    <div class="card-body">
+                        <div class="small text-muted">Promedio de estrellas</div>
+                        <div class="display-6 fw-bold">{{ promedio_estrellas|default:"0"|floatformat:1 }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card tarjeta-metrica">
+                    <div class="card-body">
+                        <div class="small text-muted">Total de reseñas</div>
+                        <div class="display-6 fw-bold">{{ total_resenas }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card tarjeta-metrica">
+                    <div class="card-body">
+                        <div class="small text-muted">Mostrar eventos</div>
+                        <div class="h4 fw-bold">{{ configuracion.mostrar_eventos|yesno:"Sí,No" }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card tarjeta-metrica">
+                    <div class="card-body">
+                        <div class="small text-muted">Mostrar galería</div>
+                        <div class="h4 fw-bold">{{ configuracion.mostrar_galeria|yesno:"Sí,No" }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+                <div class="card tarjeta-metrica h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                            <div>
+                                <span class="section-kicker">Identidad sonora</span>
+                                <h2 class="h4 fw-bold mt-2 mb-2">Generos que definen tu pista</h2>
+                                <p class="text-muted mb-0">Lo que selecciones aqui tambien mejora la forma en que los visitantes entienden y encuentran tu discoteca.</p>
+                            </div>
+                            <a class="btn btn-outline-primary btn-sm rounded-pill px-3" href="{% url 'panel:generos_discoteca' discoteca.id_discoteca %}">Editar</a>
+                        </div>
+                        {% include "componentes/catalogo_visual_grid.html" with items=generos_visual badge="Genero" empty_message="Aun no seleccionaste generos musicales para esta discoteca." clase_grid="catalogo-visual-grid--compacto" clase_tarjeta="catalogo-visual-card--compacta" %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card tarjeta-metrica h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                            <div>
+                                <span class="section-kicker">Barra y consumo</span>
+                                <h2 class="h4 fw-bold mt-2 mb-2">Bebidas que comunican tu estilo</h2>
+                                <p class="text-muted mb-0">Ahora esta parte se llena con un solo campo de texto y puedes reforzarla subiendo la foto de tu cartelera en multimedia.</p>
+                            </div>
+                            <a class="btn btn-outline-primary btn-sm rounded-pill px-3" href="{% url 'panel:tipos_bebida_discoteca' discoteca.id_discoteca %}">Editar</a>
+                        </div>
+                        {% include "componentes/catalogo_visual_grid.html" with items=bebidas_visual badge="Barra" empty_message="Aun no cargaste informacion de barra para esta discoteca." clase_grid="catalogo-visual-grid--compacto" clase_tarjeta="catalogo-visual-card--compacta" %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card tarjeta-metrica h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h2 class="h5 fw-bold mb-0">Eventos</h2>
+                            <a class="btn btn-primary btn-sm" href="{% url 'panel:crear_evento' discoteca.id_discoteca %}">Nuevo</a>
+                        </div>
+                        {% for evento in eventos %}
+                            <div class="border rounded p-3 mb-3">
+                                <h6>{{ evento.titulo_evento }}</h6>
+                                <p class="small text-muted">{{ evento.fecha_hora_inicio|date:"d/m/Y H:i" }}</p>
+                                <div class="d-flex gap-2">
+                                    <a class="btn btn-outline-secondary btn-sm" href="{% url 'panel:editar_evento' discoteca.id_discoteca evento.id_evento %}">Editar</a>
+                                    <a class="btn btn-outline-danger btn-sm" href="{% url 'panel:eliminar_evento' discoteca.id_discoteca evento.id_evento %}">Eliminar</a>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted mb-0">No hay eventos registrados.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card tarjeta-metrica h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h2 class="h5 fw-bold mb-0">Promociones</h2>
+                            <a class="btn btn-primary btn-sm" href="{% url 'panel:crear_promocion' discoteca.id_discoteca %}">Nueva</a>
+                        </div>
+                        {% for promocion in promociones %}
+                            <div class="border rounded p-3 mb-3">
+                                <h6>{{ promocion.titulo_promocion }}</h6>
+                                <p class="small text-muted">Hasta {{ promocion.fecha_hora_fin|date:"d/m/Y H:i" }}</p>
+                                <div class="d-flex gap-2">
+                                    <a class="btn btn-outline-secondary btn-sm" href="{% url 'panel:editar_promocion' discoteca.id_discoteca promocion.id_promocion %}">Editar</a>
+                                    <a class="btn btn-outline-danger btn-sm" href="{% url 'panel:eliminar_promocion' discoteca.id_discoteca promocion.id_promocion %}">Eliminar</a>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted mb-0">No hay promociones registradas.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card tarjeta-metrica h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h2 class="h5 fw-bold mb-0">Multimedia</h2>
+                            <a class="btn btn-primary btn-sm" href="{% url 'panel:crear_multimedia' discoteca.id_discoteca %}">Nuevo</a>
+                        </div>
+                        {% for item in multimedia %}
+                            <div class="border rounded p-3 mb-3">
+                                <h6>{{ item.titulo_multimedia }}</h6>
+                                <p class="small text-muted">{{ item.tipo_multimedia|title }} {% if item.es_portada %}| Portada{% endif %}</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a class="btn btn-outline-secondary btn-sm" href="{% url 'panel:editar_multimedia' discoteca.id_discoteca item.id_multimedia %}">Editar</a>
+                                    <a class="btn btn-outline-danger btn-sm" href="{% url 'panel:eliminar_multimedia' discoteca.id_discoteca item.id_multimedia %}">Eliminar</a>
+                                    <form method="post" action="{% url 'panel:establecer_portada' discoteca.id_discoteca item.id_multimedia %}">
+                                        {% csrf_token %}
+                                        <button class="btn btn-outline-primary btn-sm" type="submit">Hacer portada</button>
+                                    </form>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted mb-0">No hay multimedia registrada.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-danger-zone mt-4">
+            <div>
+                <span class="section-kicker">Zona de peligro</span>
+                <h2>Eliminar discoteca</h2>
+                <p class="text-muted mb-0">
+                    Si decides eliminar esta discoteca, tambien se borraran sus eventos, promociones,
+                    multimedia, resenas y visitas asociadas.
+                </p>
+            </div>
+            <div class="panel-danger-zone__meta">
+                <span>{{ eventos|length }} eventos</span>
+                <span>{{ promociones|length }} promociones</span>
+                <span>{{ multimedia|length }} multimedia</span>
+                <span>{{ total_resenas }} resenas</span>
+                <span>{{ total_visitas }} visitas</span>
+            </div>
+            <div class="panel-danger-zone__actions">
+                <a class="btn btn-outline-secondary rounded-pill px-4" href="{% url 'publico:detalle_discoteca' discoteca.id_discoteca %}">Revisar pagina publica</a>
+                <a class="btn btn-danger rounded-pill px-4" href="{% url 'panel:eliminar_discoteca' discoteca.id_discoteca %}">Eliminar esta discoteca</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "panel/base_panel.html" %}
+{% load static %}
+
+{% block title %}Personalizacion | Panel WASO{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-xl-7">
+                <div class="card tarjeta-metrica border-0">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="mb-4">
+                            <span class="section-kicker">Ajuste visual</span>
+                            <h1 class="h2 fw-bold mt-2 mb-2">Personaliza la pagina publica de {{ discoteca.nombre_discoteca }}</h1>
+                            <p class="text-muted mb-0">
+                                Los colores, el borde y la visibilidad de bloques ahora impactan de forma real en
+                                la experiencia del visitante. A la derecha tienes una vista previa en vivo.
+                            </p>
+                        </div>
+
+                        <form method="post">
+                            {% csrf_token %}
+                            {% include "componentes/formulario_seccionado.html" with formulario=formulario %}
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-primary btn-lg rounded-pill px-4" type="submit">Guardar personalizacion</button>
+                                <a class="btn btn-outline-secondary rounded-pill px-4" href="{% url 'panel:detalle_discoteca' discoteca.id_discoteca %}">Volver</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-5">
+                <div class="preview-personalizacion sticky-top" style="top: 6rem;">
+                    <div class="preview-personalizacion__panel">
+                        <span class="section-kicker">Vista previa</span>
+                        <h2>Asi lo vera el visitante</h2>
+                        <p>Esta muestra responde a tus colores y al estilo de borde que elijas en el formulario.</p>
+                    </div>
+
+                    <div
+                        class="preview-brand-shell borde-{{ configuracion.estilo_borde|default:'redondeado' }}"
+                        data-preview-brand
+                        style="
+                            --preview-primario: {{ configuracion.color_primario|default:'#0d6efd' }};
+                            --preview-secundario: {{ configuracion.color_secundario|default:'#198754' }};
+                            --preview-fondo: {{ configuracion.color_fondo|default:'#ffffff' }};
+                            --preview-texto: {{ configuracion.color_texto|default:'#212529' }};
+                        "
+                    >
+                        <div class="preview-brand-hero">
+                            <div class="preview-brand-hero__top">
+                                {% if discoteca.url_logo %}
+                                    <div class="preview-brand-logo">
+                                        <img src="{{ discoteca.url_logo }}" alt="Logo de {{ discoteca.nombre_discoteca }}">
+                                    </div>
+                                {% else %}
+                                    <div class="preview-brand-logo preview-brand-logo--fallback">{{ discoteca.nombre_discoteca|slice:":1" }}</div>
+                                {% endif %}
+                                <div>
+                                    <span class="preview-brand-kicker">Marca nocturna</span>
+                                    <strong>{{ discoteca.nombre_discoteca }}</strong>
+                                </div>
+                            </div>
+                            <div class="preview-brand-chip-group">
+                                <span>{{ discoteca.ciudad }}</span>
+                                <span>{{ discoteca.zona }}</span>
+                                <span>Look personalizado</span>
+                            </div>
+                            <h3>Una pagina mas alineada a tu identidad visual</h3>
+                            <p>Los bloques, botones y acentos adoptaran esta direccion grafica al guardar.</p>
+                        </div>
+
+                        <div class="preview-brand-grid">
+                            <div class="preview-brand-card">
+                                <span class="preview-brand-label">Boton principal</span>
+                                <button type="button" class="btn preview-brand-btn">Abrir experiencia</button>
+                            </div>
+                            <div class="preview-brand-card">
+                                <span class="preview-brand-label">Bloque de informacion</span>
+                                <strong>Agenda, barra y reseñas con una imagen mas coherente</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/personalizacion_preview.js' %}"></script>
+{% endblock %}

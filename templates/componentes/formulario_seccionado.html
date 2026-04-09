@@ -1,0 +1,43 @@
+{% for seccion in formulario.secciones_renderizables %}
+    <div class="card border-0 shadow-sm mb-4 formulario-seccion">
+        <div class="card-body p-4">
+            <div class="mb-3">
+                <h2 class="h5 fw-bold mb-1">{{ seccion.titulo }}</h2>
+                {% if seccion.descripcion %}
+                    <p class="text-muted mb-0">{{ seccion.descripcion }}</p>
+                {% endif %}
+            </div>
+            <div class="row g-3">
+                {% for item in seccion.campos %}
+                    <div class="col-12 col-md-{{ item.columnas }}">
+                        {% if item.field.field.widget.input_type == "checkbox" %}
+                            <div class="form-check pt-4">
+                                {{ item.field }}
+                                <label class="form-check-label fw-semibold" for="{{ item.field.id_for_label }}">{{ item.field.label }}</label>
+                                {% if item.field.help_text %}
+                                    <div class="form-text">{{ item.field.help_text }}</div>
+                                {% endif %}
+                                {% for error in item.field.errors %}
+                                    <div class="text-danger small">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <label class="form-label fw-semibold" for="{{ item.field.id_for_label }}">{{ item.field.label }}</label>
+                            {{ item.field }}
+                            {% if item.field.help_text %}
+                                <div class="form-text">{{ item.field.help_text }}</div>
+                            {% endif %}
+                            {% for error in item.field.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endfor %}
+
+{% for error in formulario.non_field_errors %}
+    <div class="text-danger small mb-3">{{ error }}</div>
+{% endfor %}

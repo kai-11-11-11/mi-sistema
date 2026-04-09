@@ -1,0 +1,85 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Barra y bebidas | Panel WASO{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container">
+        <div class="catalogo-parametrico-hero catalogo-parametrico-hero--bebidas mb-4">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-8">
+                    <span class="section-kicker">Barra y consumo</span>
+                    <h1>Resume la propuesta de bebidas de {{ discoteca.nombre_discoteca }}</h1>
+                    <p>
+                        Ya no necesitas manejar una tabla o un catalogo entero. Aqui puedes escribir,
+                        en un solo campo, las bebidas o categorias que realmente quieres mostrar.
+                    </p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="catalogo-parametrico-resumen">
+                        <span>Consejo practico</span>
+                        <strong>{{ bebidas_visual|length }}</strong>
+                        <small>elementos detectados desde tu texto actual.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card tarjeta-metrica border-0 h-100">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                            <div>
+                                <span class="section-kicker">Campo unico</span>
+                                <h2 class="h3 fw-bold mt-2 mb-2">Escribe tu barra como la quieres mostrar</h2>
+                                <p class="text-muted mb-0">
+                                    Puedes poner una lista corta separada por comas o por lineas. La foto de la cartelera
+                                    o del menu de bebidas la sigues subiendo en Multimedia.
+                                </p>
+                            </div>
+                            <a class="btn btn-outline-secondary rounded-pill px-4" href="{% url 'panel:detalle_discoteca' discoteca.id_discoteca %}">Volver</a>
+                        </div>
+
+                        <form method="post">
+                            {% csrf_token %}
+                            {% include "componentes/formulario_seccionado.html" with formulario=formulario %}
+                            <div class="catalogo-parametrico-footer mt-4">
+                                <div>
+                                    <strong>Ejemplo recomendado</strong>
+                                    <p class="mb-0">Cerveza, whisky, vodka, ron, cocteles de la casa, shots y combos VIP.</p>
+                                </div>
+                                <button class="btn btn-primary btn-lg rounded-pill px-4" type="submit">Guardar barra</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="catalogo-crear-card h-100">
+                    <span class="section-kicker">Vista previa</span>
+                    <h3>Asi se interpretara tu campo</h3>
+                    <p>
+                        El sistema toma lo que escribes, lo separa y lo muestra de forma mas atractiva en la pagina publica.
+                        Si quieres apoyar esto visualmente, sube la foto de tu cartelera en Multimedia.
+                    </p>
+
+                    {% if bebidas_visual %}
+                        <div class="night-card-tags mt-3 mb-3">
+                            {% for item in bebidas_visual %}
+                                <span>{{ item.nombre }}</span>
+                            {% endfor %}
+                        </div>
+                        {% include "componentes/catalogo_visual_grid.html" with items=bebidas_visual badge="Barra" empty_message="Aun no hay bebidas cargadas." clase_grid="catalogo-visual-grid--compacto" clase_tarjeta="catalogo-visual-card--compacta" %}
+                    {% else %}
+                        <div class="ambient-empty mb-0">
+                            Aun no escribiste bebidas para esta discoteca. Cuando guardes, aqui veras la vista previa.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

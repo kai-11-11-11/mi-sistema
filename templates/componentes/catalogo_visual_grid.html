@@ -1,0 +1,22 @@
+{% if items %}
+    <div class="catalogo-visual-grid {{ clase_grid|default:'' }}">
+        {% for item in items %}
+            <article class="catalogo-visual-card catalogo-visual-card--lectura {{ clase_tarjeta|default:'' }}" style="--catalogo-color-1: {{ item.color_1 }}; --catalogo-color-2: {{ item.color_2 }}; --catalogo-acento: {{ item.acento }};">
+                <span class="catalogo-visual-card__badge">{{ badge|default:"Catalogo" }}</span>
+                {% if not item.es_destacado %}
+                    <span class="catalogo-visual-card__badge catalogo-visual-card__badge--custom">Personalizado</span>
+                {% endif %}
+                <div class="catalogo-visual-card__media">
+                    <span>{{ item.monograma }}</span>
+                </div>
+                <div class="catalogo-visual-card__body">
+                    <h3>{{ item.nombre }}</h3>
+                    <p>{{ item.descripcion }}</p>
+                    <small>{{ item.detalle }}</small>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="ambient-empty">{{ empty_message|default:"Aun no hay elementos disponibles para mostrar." }}</div>
+{% endif %}

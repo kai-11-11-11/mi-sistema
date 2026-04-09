@@ -1,0 +1,33 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Promoción | Panel WASO{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-8">
+                <div class="card tarjeta-metrica">
+                    <div class="card-body p-4">
+                        <h1 class="h3 fw-bold mb-3">{% if promocion %}Editar promoción{% else %}Nueva promoción{% endif %}</h1>
+                        {% if promocion and promocion.url_imagen_promocion %}
+                            <div class="mb-4">
+                                <div class="small text-muted mb-2">Imagen actual de la promocion</div>
+                                <img src="{{ promocion.url_imagen_promocion }}" alt="{{ promocion.titulo_promocion }}" class="img-fluid rounded-4 sombra-suave vista-previa-formulario">
+                            </div>
+                        {% endif %}
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {% include "componentes/formulario_seccionado.html" with formulario=formulario %}
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary" type="submit">Guardar promoción</button>
+                                <a class="btn btn-outline-secondary" href="{% url 'panel:detalle_discoteca' discoteca.id_discoteca %}">Volver</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

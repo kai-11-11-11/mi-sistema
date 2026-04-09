@@ -1,0 +1,74 @@
+{% extends "publico/base_publico.html" %}
+
+{% block title %}Olvide mi contrasena | WASO LA NOCHE{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+    <div class="container">
+        <div class="row g-4 align-items-stretch justify-content-center">
+            <div class="col-lg-5" data-reveal="up">
+                <div class="auth-showcase auth-showcase--recovery">
+                    <span class="section-kicker">Recuperacion de acceso</span>
+                    <h1>Recupera tu cuenta de dueno sin salir del sistema.</h1>
+                    <p>
+                        Primero verificas tu correo y el telefono que registraste. Luego eliges una nueva
+                        contrasena para volver a entrar al panel.
+                    </p>
+                    <div class="auth-step-list">
+                        <article class="{% if paso_actual == 'verificacion' %}is-active{% endif %}">
+                            <span>01</span>
+                            <div>
+                                <strong>Verificar identidad</strong>
+                                <small>Correo y telefono registrado.</small>
+                            </div>
+                        </article>
+                        <article class="{% if paso_actual == 'restablecimiento' %}is-active{% endif %}">
+                            <span>02</span>
+                            <div>
+                                <strong>Crear nueva contrasena</strong>
+                                <small>Actualizacion segura con hash de Django.</small>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5" data-reveal="up">
+                <div class="auth-card">
+                    {% if paso_actual == "restablecimiento" %}
+                        <span class="section-kicker">Paso 2</span>
+                        <h2>Nueva contrasena</h2>
+                        <p class="text-muted">
+                            {% if dueno_restablecimiento %}
+                                Cuenta verificada para <strong>{{ dueno_restablecimiento.correo }}</strong>.
+                            {% endif %}
+                            Define una nueva contrasena para volver a ingresar al panel.
+                        </p>
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="accion" value="restablecer">
+                            {% include "componentes/formulario.html" with formulario=formulario_contrasena %}
+                            <button class="btn btn-dorado w-100 btn-lg" type="submit">Guardar nueva contrasena</button>
+                        </form>
+                    {% else %}
+                        <span class="section-kicker">Paso 1</span>
+                        <h2>Verifica tu cuenta</h2>
+                        <p class="text-muted">
+                            Usa el correo y el telefono con el que registraste tu cuenta de dueno.
+                        </p>
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="accion" value="verificar">
+                            {% include "componentes/formulario.html" with formulario=formulario_verificacion %}
+                            <button class="btn btn-dorado w-100 btn-lg" type="submit">Continuar con la verificacion</button>
+                        </form>
+                    {% endif %}
+                    <div class="auth-links-row">
+                        <a href="{% url 'duenos:login' %}">Volver al login</a>
+                        <a href="{% url 'duenos:registro' %}">Crear nueva cuenta</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

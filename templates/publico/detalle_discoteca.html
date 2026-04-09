@@ -1,0 +1,609 @@
+{% extends "publico/base_publico.html" %}
+
+{% block title %}{{ discoteca.nombre_discoteca }} | WASO LA NOCHE{% endblock %}
+
+{% block content %}
+<section
+    class="detalle-publico detalle-night borde-{{ configuracion.estilo_borde|default:'redondeado' }}"
+    style="
+        --color-primario: {{ configuracion.color_primario|default:'#0d6efd' }};
+        --color-secundario: {{ configuracion.color_secundario|default:'#198754' }};
+        --color-fondo: {{ configuracion.color_fondo|default:'#ffffff' }};
+        --color-texto: {{ configuracion.color_texto|default:'#212529' }};
+    "
+>
+    <div class="container py-4">
+        <div class="detalle-hero" data-reveal="up">
+            <div class="row align-items-end g-4">
+                <div class="col-lg-7">
+                    <div class="detalle-brandline">
+                        {% if discoteca.url_logo %}
+                            <div class="detalle-brandline__logo">
+                                <img
+                                    src="{{ discoteca.url_logo }}"
+                                    alt="Logo de {{ discoteca.nombre_discoteca }}"
+                                    style="object-position: {{ discoteca.encuadre_logo_x|default:50 }}% {{ discoteca.encuadre_logo_y|default:50 }}%;"
+                                >
+                            </div>
+                        {% endif %}
+                        <div>
+                            <span class="section-kicker section-kicker--brand">Experiencia personalizada</span>
+                            <strong class="detalle-brandline__tag">Diseno publico alineado a la identidad del local</strong>
+                        </div>
+                    </div>
+
+                    <div class="detalle-labels">
+                        <span class="night-chip">{{ discoteca.ciudad }}</span>
+                        <span class="night-chip">{{ discoteca.zona }}</span>
+                        <span class="night-chip night-chip--marca">{{ discoteca.total_visitas }} visitas</span>
+                    </div>
+
+                    <h1 class="detalle-hero__title">{{ discoteca.nombre_discoteca }}</h1>
+                    <p class="detalle-hero__copy">{{ discoteca.descripcion }}</p>
+
+                    <div class="detalle-hero__actions">
+                        {% if url_google_maps %}
+                            <a class="btn btn-brand btn-lg" href="{{ url_google_maps }}" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+                        {% endif %}
+                        {% if discoteca.whatsapp_enlace %}
+                            <a class="btn btn-brand-outline btn-lg" href="{{ discoteca.whatsapp_enlace }}" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+                        {% endif %}
+                        {% if discoteca.telefono_enlace %}
+                            <a class="btn btn-brand-ghost btn-lg" href="{{ discoteca.telefono_enlace }}">Llamar ahora</a>
+                        {% endif %}
+                        <a class="btn btn-brand-ghost btn-lg" href="#resenas">Leer resenas</a>
+                    </div>
+
+                    {% if generos_visual or bebidas_visual %}
+                        <div class="detalle-vibe-pills">
+                            {% for item in generos_visual|slice:":3" %}
+                                <span class="detalle-vibe-pill">{{ item.nombre }}</span>
+                            {% endfor %}
+                            {% for item in bebidas_visual|slice:":2" %}
+                                <span class="detalle-vibe-pill detalle-vibe-pill--secundaria">{{ item.nombre }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="detalle-hero__visual">
+                        {% if portada %}
+                            {% if portada.tipo_multimedia == 'imagen' %}
+                                <img src="{{ portada.url_multimedia }}" alt="{{ discoteca.nombre_discoteca }}" class="img-fluid shadow-lg detalle-hero__imagen">
+                            {% elif portada.es_video_embed and portada.url_multimedia_miniatura %}
+                                <img src="{{ portada.url_multimedia_miniatura }}" alt="{{ discoteca.nombre_discoteca }}" class="img-fluid shadow-lg detalle-hero__imagen">
+                            {% else %}
+                                <video class="img-fluid shadow-lg detalle-hero__imagen" muted autoplay loop playsinline preload="metadata">
+                                    <source src="{{ portada.url_multimedia }}">
+                                </video>
+                            {% endif %}
+                        {% elif discoteca.url_logo %}
+                            <img
+                                src="{{ discoteca.url_logo }}"
+                                alt="{{ discoteca.nombre_discoteca }}"
+                                class="img-fluid shadow-lg detalle-hero__imagen"
+                                style="object-position: {{ discoteca.encuadre_logo_x|default:50 }}% {{ discoteca.encuadre_logo_y|default:50 }}%;"
+                            >
+                        {% else %}
+                            <div class="night-card-fallback night-card-fallback--xl">{{ discoteca.nombre_discoteca|slice:":1" }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-2">
+                <div class="col-md-3" data-reveal="up">
+                    <div class="detalle-stat">
+                        <span>Promedio</span>
+                        <strong>{{ discoteca.promedio_calificacion|floatformat:1 }} / 5</strong>
+                    </div>
+                </div>
+                <div class="col-md-3" data-reveal="up">
+                    <div class="detalle-stat">
+                        <span>Resenas</span>
+                        <strong data-countup="{{ discoteca.total_resenas }}">{{ discoteca.total_resenas }}</strong>
+                    </div>
+                </div>
+                <div class="col-md-3" data-reveal="up">
+                    <div class="detalle-stat">
+                        <span>Eventos vigentes</span>
+                        <strong data-countup="{{ discoteca.eventos_vigentes }}">{{ discoteca.eventos_vigentes }}</strong>
+                    </div>
+                </div>
+                <div class="col-md-3" data-reveal="up">
+                    <div class="detalle-stat">
+                        <span>Promociones vigentes</span>
+                        <strong data-countup="{{ discoteca.promociones_vigentes }}">{{ discoteca.promociones_vigentes }}</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if resumen_visita %}
+            <div class="detalle-highlight-strip" data-reveal="up">
+                {% for item in resumen_visita %}
+                    <article class="detalle-highlight-card">
+                        <span>{{ forloop.counter|stringformat:"02d" }}</span>
+                        <strong>{{ item.titulo }}</strong>
+                        <p>{{ item.descripcion }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if generos_visual or bebidas_visual %}
+            <div class="identidad-marquee my-4" data-reveal="up">
+                <div class="identidad-marquee__copy">
+                    <span class="section-kicker section-kicker--brand">Experiencia destacada</span>
+                    <h2>Lo que marca la noche en {{ discoteca.nombre_discoteca }}</h2>
+                    <p>
+                        El sonido, la barra y los rasgos principales del local aparecen con una presencia
+                        mucho mas publicitaria y alineada a la personalidad de la marca.
+                    </p>
+                </div>
+                <div class="identidad-marquee__viewport">
+                    <div class="identidad-marquee__track">
+                        {% for item in generos_visual %}
+                            <span class="identidad-pill identidad-pill--genero">{{ item.nombre }}</span>
+                        {% endfor %}
+                        {% for item in bebidas_visual %}
+                            <span class="identidad-pill identidad-pill--bebida">{{ item.nombre }}</span>
+                        {% endfor %}
+                        {% for item in generos_visual %}
+                            <span class="identidad-pill identidad-pill--genero">{{ item.nombre }}</span>
+                        {% endfor %}
+                        {% for item in bebidas_visual %}
+                            <span class="identidad-pill identidad-pill--bebida">{{ item.nombre }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="row g-4 my-4">
+            <div class="col-lg-8" data-reveal="up">
+                <div class="ambient-surface ambient-surface--detalle h-100">
+                    <div class="mini-heading">
+                        <span class="section-kicker section-kicker--brand">Identidad del lugar</span>
+                        <h2>Sonido, barra y personalidad</h2>
+                    </div>
+                    <p class="text-muted mb-4">
+                        Esta seccion resume de forma visual el ADN de la discoteca para que el visitante
+                        entienda rapido el ambiente, la pista y el estilo de consumo del lugar.
+                    </p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="detalle-feature-card detalle-feature-card--musica">
+                                <span>Sonido protagonista</span>
+                                <strong>
+                                    {% if generos_visual %}
+                                        {{ generos_visual|length }} genero{{ generos_visual|length|pluralize }}
+                                    {% else %}
+                                        Sin genero definido
+                                    {% endif %}
+                                </strong>
+                                <p>Desde estilos comerciales hasta propuestas mas personalizadas para una pista con identidad.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="detalle-feature-card detalle-feature-card--barra">
+                                <span>Barra destacada</span>
+                                <strong>
+                                    {% if bebidas_visual %}
+                                        {{ bebidas_visual|length }} bebida{{ bebidas_visual|length|pluralize }}
+                                    {% else %}
+                                        Sin barra definida
+                                    {% endif %}
+                                </strong>
+                                <p>Resumen rapido de la barra, con apoyo visual en la galeria si la discoteca subio foto de su cartelera.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detalle-grid-info">
+                        <div>
+                            <h3 class="mb-3">Generos musicales</h3>
+                            {% include "componentes/catalogo_visual_grid.html" with items=generos_visual badge="Genero" empty_message="Esta discoteca aun no definio sus generos principales." clase_grid="catalogo-visual-grid--compacto" clase_tarjeta="catalogo-visual-card--compacta" %}
+                        </div>
+                        <div>
+                            <h3 class="mb-3">Barra y bebidas</h3>
+                            {% include "componentes/catalogo_visual_grid.html" with items=bebidas_visual badge="Barra" empty_message="Esta discoteca aun no definio su barra destacada." clase_grid="catalogo-visual-grid--compacto" clase_tarjeta="catalogo-visual-card--compacta" %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4" data-reveal="up">
+                <div class="ambient-surface ambient-surface--detalle h-100">
+                    <div class="mini-heading">
+                        <span class="section-kicker section-kicker--brand">Informacion util</span>
+                        <h2>Antes de ir</h2>
+                    </div>
+
+                    {% if discoteca.url_logo %}
+                        <div class="detalle-logo-card mb-4">
+                            <img
+                                src="{{ discoteca.url_logo }}"
+                                alt="Logo de {{ discoteca.nombre_discoteca }}"
+                                style="object-position: {{ discoteca.encuadre_logo_x|default:50 }}% {{ discoteca.encuadre_logo_y|default:50 }}%;"
+                            >
+                            <div>
+                                <strong>{{ discoteca.nombre_discoteca }}</strong>
+                                <span>La pagina publica ahora refleja mejor su marca visual.</span>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if discoteca.telefono_enlace or discoteca.whatsapp_enlace %}
+                        <div class="detalle-contacto-acciones mb-4">
+                            {% if discoteca.telefono_enlace %}
+                                <a class="detalle-contacto-boton detalle-contacto-boton--llamada" href="{{ discoteca.telefono_enlace }}">
+                                    <span>Llamadas</span>
+                                    <strong>{{ discoteca.telefono_contacto }}</strong>
+                                </a>
+                            {% endif %}
+                            {% if discoteca.whatsapp_enlace %}
+                                <a class="detalle-contacto-boton detalle-contacto-boton--whatsapp" href="{{ discoteca.whatsapp_enlace }}" target="_blank" rel="noopener noreferrer">
+                                    <span>WhatsApp</span>
+                                    <strong>{{ discoteca.whatsapp_contacto }}</strong>
+                                </a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <div class="detalle-info-list">
+                        <div><span>Direccion</span><strong>{{ discoteca.direccion }}</strong></div>
+                        <div><span>Referencia</span><strong>{{ discoteca.referencia_direccion|default:"No definida" }}</strong></div>
+                        <div>
+                            <span>Telefono</span>
+                            <strong>
+                                {% if discoteca.telefono_enlace %}
+                                    <a class="detalle-info-link" href="{{ discoteca.telefono_enlace }}">{{ discoteca.telefono_contacto }}</a>
+                                {% else %}
+                                    {{ discoteca.telefono_contacto|default:"No definido" }}
+                                {% endif %}
+                            </strong>
+                        </div>
+                        <div>
+                            <span>WhatsApp</span>
+                            <strong>
+                                {% if discoteca.whatsapp_enlace %}
+                                    <a class="detalle-info-link" href="{{ discoteca.whatsapp_enlace }}" target="_blank" rel="noopener noreferrer">{{ discoteca.whatsapp_contacto }}</a>
+                                {% else %}
+                                    {{ discoteca.whatsapp_contacto|default:"No definido" }}
+                                {% endif %}
+                            </strong>
+                        </div>
+                        <div><span>Entrada</span><strong>Bs {{ discoteca.precio_entrada|default:"0.00" }}</strong></div>
+                        <div><span>Horario</span><strong>{{ discoteca.hora_apertura|default:"--" }} a {{ discoteca.hora_cierre|default:"--" }}</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if configuracion.mostrar_eventos %}
+            <div class="publico-section pt-0">
+                <div class="section-heading" data-reveal="up">
+                    <div>
+                        <span class="section-kicker section-kicker--brand">Agenda</span>
+                        <h2>Eventos de esta discoteca</h2>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    {% for evento in eventos %}
+                        <div class="col-md-6" data-reveal="up">
+                            <article class="catalogo-card catalogo-card--claro">
+                                <div class="catalogo-card__media">
+                                    {% if evento.url_imagen_evento %}
+                                        <img src="{{ evento.url_imagen_evento }}" alt="{{ evento.titulo_evento }}" class="imagen-card">
+                                    {% else %}
+                                        <div class="night-card-fallback">{{ evento.titulo_evento|slice:":1" }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="catalogo-card__body">
+                                    <div class="catalogo-card__meta">{{ evento.fecha_hora_inicio|date:"d/m/Y H:i" }}</div>
+                                    <h3>{{ evento.titulo_evento }}</h3>
+                                    <p>{{ evento.descripcion_evento|truncatechars:130 }}</p>
+                                    <div class="detail-inline-meta">
+                                        <span>Artista: {{ evento.artista_invitado|default:"Sin definir" }}</span>
+                                        <span>Bs {{ evento.precio_evento }}</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    {% empty %}
+                        <div class="col-12" data-reveal="up">
+                            <div class="ambient-empty">No hay eventos vigentes o proximos.</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        {% if configuracion.mostrar_promociones %}
+            <div class="publico-section pt-0">
+                <div class="section-heading" data-reveal="up">
+                    <div>
+                        <span class="section-kicker section-kicker--brand">Beneficios</span>
+                        <h2>Promociones disponibles</h2>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    {% for promocion in promociones %}
+                        <div class="col-md-6" data-reveal="up">
+                            <article class="catalogo-card catalogo-card--claro">
+                                <div class="catalogo-card__media">
+                                    {% if promocion.url_imagen_promocion %}
+                                        <img src="{{ promocion.url_imagen_promocion }}" alt="{{ promocion.titulo_promocion }}" class="imagen-card">
+                                    {% else %}
+                                        <div class="night-card-fallback">{{ promocion.titulo_promocion|slice:":1" }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="catalogo-card__body">
+                                    <div class="catalogo-card__meta">Hasta {{ promocion.fecha_hora_fin|date:"d/m/Y H:i" }}</div>
+                                    <h3>{{ promocion.titulo_promocion }}</h3>
+                                    <p>{{ promocion.descripcion_promocion|truncatechars:130 }}</p>
+                                </div>
+                            </article>
+                        </div>
+                    {% empty %}
+                        <div class="col-12" data-reveal="up">
+                            <div class="ambient-empty">No hay promociones vigentes o proximas.</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        {% if configuracion.mostrar_galeria %}
+            <div class="publico-section pt-0">
+                <div class="section-heading" data-reveal="up">
+                    <div>
+                        <span class="section-kicker section-kicker--brand">Atmosfera</span>
+                        <h2>Momentos que muestran la discoteca</h2>
+                    </div>
+                </div>
+                <div class="row g-4 align-items-start">
+                    <div class="col-lg-7" data-reveal="up">
+                        {% if multimedia %}
+                            <div class="multimedia-showcase-shell">
+                                <div class="multimedia-showcase__head">
+                                    <div>
+                                        <span class="section-kicker section-kicker--brand">Recorrido visual</span>
+                                        <h3>Fotos y clips que muestran el ambiente real</h3>
+                                        <p>Toca una tarjeta para cambiar la escena principal y conocer mejor el lugar.</p>
+                                    </div>
+                                    <div class="multimedia-storyboard__metric multimedia-storyboard__metric--dark">
+                                        <span>Contenido</span>
+                                        <strong>{{ total_multimedia }}</strong>
+                                        <small>momentos cargados</small>
+                                    </div>
+                                </div>
+
+                                <div id="multimediaCarrusel{{ discoteca.id_discoteca }}" class="carousel slide multimedia-showcase" data-bs-ride="false">
+                                    <div class="carousel-inner">
+                                        {% for item in multimedia %}
+                                            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                                <article class="multimedia-stage">
+                                                    <div class="multimedia-stage__media">
+                                                        {% if item.tipo_multimedia == 'imagen' %}
+                                                            <img src="{{ item.url_multimedia }}" alt="{{ item.titulo_multimedia }}" class="img-fluid">
+                                                        {% elif item.es_video_embed %}
+                                                            <div class="ratio ratio-16x9">
+                                                                <iframe
+                                                                    data-embed-src="{{ item.url_multimedia_embed }}"
+                                                                    title="{{ item.titulo_multimedia }}"
+                                                                    allow="autoplay; fullscreen; picture-in-picture"
+                                                                    allowfullscreen
+                                                                ></iframe>
+                                                            </div>
+                                                        {% else %}
+                                                            <video class="w-100 multimedia-video" controls muted loop playsinline preload="metadata">
+                                                                <source src="{{ item.url_multimedia }}">
+                                                            </video>
+                                                        {% endif %}
+                                                    </div>
+                                                    <div class="multimedia-stage__overlay">
+                                                        <div class="multimedia-stage__meta">
+                                                            <span class="multimedia-stage__eyebrow">
+                                                                {% if item.es_portada %}
+                                                                    Portada principal
+                                                                {% elif item.tipo_multimedia == 'video' %}
+                                                                    Clip del ambiente
+                                                                {% else %}
+                                                                    Foto del ambiente
+                                                                {% endif %}
+                                                            </span>
+                                                            <strong>{{ forloop.counter|stringformat:"02d" }} / {{ total_multimedia|stringformat:"02d" }}</strong>
+                                                        </div>
+                                                        <h3>{{ item.titulo_multimedia }}</h3>
+                                                        <p>
+                                                            {% if item.tipo_multimedia == 'video' %}
+                                                                Mira en movimiento la energia, la pista y el ritmo que propone {{ discoteca.nombre_discoteca }}.
+                                                            {% else %}
+                                                                Una toma real para apreciar luces, espacios y el estilo visual del lugar.
+                                                            {% endif %}
+                                                        </p>
+                                                    </div>
+                                                </article>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+
+                                    {% if total_multimedia > 1 %}
+                                        <button class="carousel-control-prev multimedia-control" type="button" data-bs-target="#multimediaCarrusel{{ discoteca.id_discoteca }}" data-bs-slide="prev">
+                                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                            <span class="visually-hidden">Anterior</span>
+                                        </button>
+                                        <button class="carousel-control-next multimedia-control" type="button" data-bs-target="#multimediaCarrusel{{ discoteca.id_discoteca }}" data-bs-slide="next">
+                                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                            <span class="visually-hidden">Siguiente</span>
+                                        </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="ambient-empty">La galeria aun no tiene contenido.</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-lg-5" data-reveal="up">
+                        <div class="multimedia-storyboard">
+                            <div class="multimedia-storyboard__top">
+                                <div class="mini-heading mb-0">
+                                    <span class="section-kicker section-kicker--brand">Momentos destacados</span>
+                                    <h3>Lo mejor de la experiencia</h3>
+                                </div>
+                                <div class="multimedia-storyboard__metric">
+                                    <span>Vista rapida</span>
+                                    <strong>{{ total_multimedia }}</strong>
+                                    <small>fotos y clips</small>
+                                </div>
+                            </div>
+                            <p class="multimedia-storyboard__copy">
+                                Selecciona una escena y revisa lo mas importante sin perderte en una galeria larga.
+                            </p>
+                            {% if multimedia %}
+                                <div class="multimedia-storyboard__grid">
+                                    {% for item in multimedia %}
+                                        {% if forloop.counter <= 3 %}
+                                            <button
+                                                class="multimedia-story-card {% if forloop.first %}is-current{% endif %}"
+                                                type="button"
+                                                data-bs-target="#multimediaCarrusel{{ discoteca.id_discoteca }}"
+                                                data-bs-slide-to="{{ forloop.counter0 }}"
+                                            >
+                                                <div class="multimedia-story-card__thumb">
+                                                    {% if item.tipo_multimedia == 'imagen' %}
+                                                        <img src="{{ item.url_multimedia }}" alt="{{ item.titulo_multimedia }}">
+                                                    {% elif item.es_video_archivo %}
+                                                        <video class="multimedia-story-card__video" muted autoplay loop playsinline preload="metadata">
+                                                            <source src="{{ item.url_multimedia }}">
+                                                        </video>
+                                                        <span class="multimedia-story-card__play">Clip</span>
+                                                    {% elif item.url_multimedia_miniatura %}
+                                                        <img src="{{ item.url_multimedia_miniatura }}" alt="{{ item.titulo_multimedia }}">
+                                                        <span class="multimedia-story-card__play">Clip</span>
+                                                    {% else %}
+                                                        <div class="multimedia-story-card__video-fallback">
+                                                            <span class="multimedia-story-card__play">Clip</span>
+                                                            <small>Vista del ambiente</small>
+                                                        </div>
+                                                    {% endif %}
+                                                </div>
+                                                <div class="multimedia-story-card__body">
+                                                    <span>{% if item.tipo_multimedia == 'video' %}Clip{% else %}Foto{% endif %}</span>
+                                                    <strong>{{ item.titulo_multimedia }}</strong>
+                                                    <small>
+                                                        {% if item.es_portada %}
+                                                            Portada principal del perfil
+                                                        {% elif item.tipo_multimedia == 'video' %}
+                                                            Energia, luces y movimiento del local
+                                                        {% else %}
+                                                            Toma real que ayuda a imaginar el ambiente
+                                                        {% endif %}
+                                                    </small>
+                                                </div>
+                                            </button>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                                {% if total_multimedia > 3 %}
+                                    <div class="multimedia-storyboard__hint">
+                                        Mostrando 3 momentos clave. Usa las flechas del carrusel para ver el resto.
+                                    </div>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="row g-4 my-4">
+            <div class="col-lg-6" data-reveal="up">
+                <div class="ambient-surface ambient-surface--detalle h-100">
+                    <div class="mini-heading">
+                        <span class="section-kicker section-kicker--brand">Ubicacion</span>
+                        <h2>Llegar es mas facil desde aqui</h2>
+                    </div>
+                    <p class="detalle-mapa-copy">
+                        {{ discoteca.ciudad }} · {{ discoteca.zona }}<br>
+                        {{ discoteca.direccion }}<br>
+                        {{ discoteca.referencia_direccion }}
+                    </p>
+                    {% if url_google_maps %}
+                        <div class="mb-3">
+                            <a class="btn btn-brand" href="{{ url_google_maps }}" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+                        </div>
+                    {% endif %}
+                    {% if url_embed_google_maps %}
+                        <iframe class="iframe-mapa" src="{{ url_embed_google_maps }}" loading="lazy"></iframe>
+                    {% else %}
+                        <div class="ambient-empty">Todavia no hay una ubicacion disponible para mostrar.</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-6" id="resenas" data-reveal="up">
+                <div class="ambient-surface ambient-surface--detalle h-100">
+                    <div class="mini-heading">
+                        <span class="section-kicker section-kicker--brand">Comunidad</span>
+                        <h2>Opiniones y resenas</h2>
+                    </div>
+                    <form method="post" action="{% url 'publico:registrar_resena' discoteca.id_discoteca %}" class="mb-4">
+                        {% csrf_token %}
+                        {% include "componentes/formulario.html" with formulario=formulario_resena %}
+                        <button class="btn btn-brand rounded-pill px-4" type="submit">Enviar resena</button>
+                    </form>
+                    <div class="stack-resenas">
+                        {% for resena in resenas %}
+                            <article class="resena-card">
+                                <div class="resena-card__top">
+                                    <strong>{{ resena.apodo_visitante }}</strong>
+                                    <span>{{ resena.puntuacion_estrellas }} estrellas</span>
+                                </div>
+                                <small>{{ resena.fecha_resena|date:"d/m/Y H:i" }}</small>
+                                <p>{{ resena.comentario_resena }}</p>
+                            </article>
+                        {% empty %}
+                            <div class="ambient-empty">Todavia no hay resenas para esta discoteca.</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="publico-section pt-0">
+            <div class="section-heading" data-reveal="up">
+                <div>
+                    <span class="section-kicker section-kicker--brand">Sigue explorando</span>
+                    <h2>Tambien podria gustarte</h2>
+                </div>
+            </div>
+            <div class="row g-4">
+                {% for sugerida in recomendaciones %}
+                    <div class="col-md-6 col-xl-3" data-reveal="up">
+                        <div class="reco-card">
+                            <div class="reco-badge">Recomendacion</div>
+                            <h3>{{ sugerida.nombre_discoteca }}</h3>
+                            <p>{{ sugerida.ciudad }} · {{ sugerida.zona }}</p>
+                            <div class="reco-metrics">
+                                <span>{{ sugerida.total_visitas }} visitas</span>
+                                <span>{{ sugerida.eventos_vigentes }} eventos</span>
+                            </div>
+                            <a class="btn btn-brand-outline btn-sm rounded-pill px-3" href="{% url 'publico:detalle_discoteca' sugerida.id_discoteca %}">Ver detalle</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="col-12" data-reveal="up">
+                        <div class="ambient-empty">No hay suficientes coincidencias para recomendar otras discotecas.</div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

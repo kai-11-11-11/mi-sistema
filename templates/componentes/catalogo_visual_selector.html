@@ -1,0 +1,42 @@
+{% if opciones_catalogo %}
+    <div class="catalogo-visual-grid catalogo-visual-grid--selector">
+        {% for opcion in opciones_catalogo %}
+            <div
+                class="catalogo-visual-card catalogo-visual-card--selector"
+                data-catalogo-item
+                data-catalogo-texto="{{ opcion.nombre }} {{ opcion.descripcion }} {{ opcion.detalle }}"
+                data-catalogo-destacado="{% if opcion.es_destacado %}true{% else %}false{% endif %}"
+                data-catalogo-seleccionado="{% if opcion.seleccionado %}true{% else %}false{% endif %}"
+                style="--catalogo-color-1: {{ opcion.color_1 }}; --catalogo-color-2: {{ opcion.color_2 }}; --catalogo-acento: {{ opcion.acento }};"
+            >
+                <input
+                    class="catalogo-visual-card__input"
+                    type="checkbox"
+                    name="{{ opcion.input_name }}"
+                    value="{{ opcion.id }}"
+                    id="{{ opcion.input_name }}_{{ opcion.id }}"
+                    {% if opcion.seleccionado %}checked{% endif %}
+                >
+                <label class="catalogo-visual-card__label" for="{{ opcion.input_name }}_{{ opcion.id }}">
+                    <span class="catalogo-visual-card__badge">{{ badge|default:"Catalogo" }}</span>
+                    {% if not opcion.es_destacado %}
+                        <span class="catalogo-visual-card__badge catalogo-visual-card__badge--custom">Catalogo abierto</span>
+                    {% endif %}
+                    <div class="catalogo-visual-card__media">
+                        <span>{{ opcion.monograma }}</span>
+                    </div>
+                    <div class="catalogo-visual-card__body">
+                        <div class="catalogo-visual-card__title-row">
+                            <h3>{{ opcion.nombre }}</h3>
+                            <span class="catalogo-visual-card__check">Elegido</span>
+                        </div>
+                        <p>{{ opcion.descripcion }}</p>
+                        <small>{{ opcion.detalle }}</small>
+                    </div>
+                </label>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="ambient-empty">Aun no existen elementos cargados en este catalogo.</div>
+{% endif %}

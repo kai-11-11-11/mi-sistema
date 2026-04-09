@@ -1,0 +1,214 @@
+{% extends "publico/base_publico.html" %}
+
+{% block title %}Discotecas | WASO LA NOCHE{% endblock %}
+
+{% block content %}
+<div class="publico-shell publico-shell-claro">
+    <section class="catalogo-hero">
+        <div class="container">
+            <div class="catalogo-hero__inner catalogo-hero__inner--split" data-reveal="up">
+                <div>
+                    <span class="section-kicker">Explorador nocturno</span>
+                    <h1>Encuentra una discoteca por ambiente, zona y tipo de experiencia.</h1>
+                    <p>
+                        Filtra sin complicarte y descubre propuestas con eventos, promociones, musica y bebidas que se ajusten mejor a tu plan.
+                    </p>
+                    <div class="catalogo-hero__chips">
+                        {% for ciudad in ciudades_destacadas %}
+                            <a class="catalogo-hero-chip" href="{% url 'publico:lista_discotecas' %}?ciudad={{ ciudad.ciudad|urlencode }}">
+                                <span>{{ ciudad.ciudad }}</span>
+                                <strong>{{ ciudad.total }}</strong>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="catalogo-hero__aside">
+                    <div class="catalogo-hero-metric">
+                        <span>Total en vitrina</span>
+                        <strong data-countup="{{ total_discotecas_catalogo }}">{{ total_discotecas_catalogo }}</strong>
+                    </div>
+                    <div class="catalogo-hero-metric">
+                        <span>Resultados actuales</span>
+                        <strong data-countup="{{ discotecas|length }}">{{ discotecas|length }}</strong>
+                    </div>
+                    {% if mejor_resultado %}
+                        <a class="catalogo-hero-highlight" href="{% url 'publico:detalle_discoteca' mejor_resultado.id_discoteca %}">
+                            <small>Mas vista en este radar</small>
+                            <strong>{{ mejor_resultado.nombre_discoteca }}</strong>
+                            <span>{{ mejor_resultado.ciudad }} · {{ mejor_resultado.zona }} · {{ mejor_resultado.total_visitas }} visitas</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="publico-section pt-0">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-4" data-reveal="up">
+                    <div class="filtro-panel">
+                        <div class="filtro-panel__header">
+                            <span class="section-kicker">Busqueda y filtros</span>
+                            <h2>Afina la noche</h2>
+                        </div>
+                        <form method="get" class="filtro-panel__form">
+                            <div class="explorador-search">
+                                <label class="form-label fw-semibold" for="{{ formulario.q.id_for_label }}">Buscar por nombre</label>
+                                {{ formulario.q }}
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="{{ formulario.ciudad.id_for_label }}">{{ formulario.ciudad.label }}</label>
+                                    {{ formulario.ciudad }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="{{ formulario.zona.id_for_label }}">{{ formulario.zona.label }}</label>
+                                    {{ formulario.zona }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="{{ formulario.genero.id_for_label }}">{{ formulario.genero.label }}</label>
+                                    {{ formulario.genero }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="{{ formulario.tipo_bebida.id_for_label }}">{{ formulario.tipo_bebida.label }}</label>
+                                    {{ formulario.tipo_bebida }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="{{ formulario.precio_maximo.id_for_label }}">{{ formulario.precio_maximo.label }}</label>
+                                    {{ formulario.precio_maximo }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold" for="{{ formulario.ordenar.id_for_label }}">{{ formulario.ordenar.label }}</label>
+                                    {{ formulario.ordenar }}
+                                </div>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-dark btn-lg" type="submit">Aplicar filtros</button>
+                                <a class="btn btn-outline-secondary" href="{% url 'publico:lista_discotecas' %}">Limpiar todo</a>
+                            </div>
+                        </form>
+                    </div>
+
+                    {% if destacadas_catalogo %}
+                        <div class="filtro-panel filtro-panel--featured mt-4">
+                            <div class="filtro-panel__header">
+                                <span class="section-kicker">Vitrina principal</span>
+                                <h2>Lo mas fuerte del momento</h2>
+                            </div>
+                            <div class="stack-featured">
+                                {% for discoteca in destacadas_catalogo %}
+                                    <a class="stack-featured__item" href="{% url 'publico:detalle_discoteca' discoteca.id_discoteca %}">
+                                        <div>
+                                            <strong>{{ discoteca.nombre_discoteca }}</strong>
+                                            <span>{{ discoteca.ciudad }} · {{ discoteca.zona }}</span>
+                                        </div>
+                                        <small>{{ discoteca.total_visitas }} visitas</small>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="filtro-panel filtro-panel--secundario mt-4">
+                        <div class="filtro-panel__header">
+                            <span class="section-kicker">Radar WASO</span>
+                            <h2>Recomendadas</h2>
+                        </div>
+                        <div class="stack-reco">
+                            {% for discoteca in recomendaciones %}
+                                <a class="stack-reco__item" href="{% url 'publico:detalle_discoteca' discoteca.id_discoteca %}">
+                                    <strong>{{ discoteca.nombre_discoteca }}</strong>
+                                    <span>{{ discoteca.ciudad }} · {{ discoteca.zona }}</span>
+                                    <small>{{ discoteca.total_visitas }} visitas</small>
+                                </a>
+                            {% empty %}
+                                <div class="ambient-empty">Aun no hay suficientes datos para recomendar.</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="catalogo-header" data-reveal="up">
+                        <div>
+                            <span class="section-kicker">Resultados publicos</span>
+                            <h2>Discotecas disponibles</h2>
+                        </div>
+                        <div class="catalogo-contador">{{ discotecas|length }} resultados</div>
+                    </div>
+
+                    {% if hay_filtros_activos %}
+                        <div class="catalogo-filtros-activos" data-reveal="up">
+                            {% for filtro in resumen_filtros %}
+                                <span class="catalogo-filtro-pill">
+                                    <small>{{ filtro.etiqueta }}</small>
+                                    <strong>{{ filtro.valor }}</strong>
+                                </span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="row g-4">
+                        {% for discoteca in discotecas %}
+                            <div class="col-md-6" data-reveal="up">
+                                <article
+                                    class="catalogo-card catalogo-card--marca borde-{{ discoteca.configuracion.estilo_borde|default:'redondeado' }}"
+                                    style="
+                                        --card-primario: {{ discoteca.configuracion.color_primario|default:'#0d6efd' }};
+                                        --card-secundario: {{ discoteca.configuracion.color_secundario|default:'#198754' }};
+                                        --card-fondo: {{ discoteca.configuracion.color_fondo|default:'#ffffff' }};
+                                        --card-texto: {{ discoteca.configuracion.color_texto|default:'#212529' }};
+                                        --logo-focus-x: {{ discoteca.encuadre_logo_x|default:50 }}%;
+                                        --logo-focus-y: {{ discoteca.encuadre_logo_y|default:50 }}%;
+                                    "
+                                >
+                                    <div class="catalogo-card__media">
+                                        {% if discoteca.url_logo %}
+                                            <div class="brand-stage">
+                                                <img src="{{ discoteca.url_logo }}" alt="{{ discoteca.nombre_discoteca }}" class="brand-stage__media">
+                                            </div>
+                                        {% else %}
+                                            <div class="night-card-fallback">{{ discoteca.nombre_discoteca|slice:":1" }}</div>
+                                        {% endif %}
+                                        <div class="catalogo-card__badges">
+                                            <span class="night-chip">{{ discoteca.ciudad }}</span>
+                                            <span class="night-chip night-chip--marca-card">{{ discoteca.total_visitas }} visitas</span>
+                                        </div>
+                                    </div>
+                                    <div class="catalogo-card__body">
+                                        <div class="catalogo-card__meta">{{ discoteca.zona }} · Entrada Bs {{ discoteca.precio_entrada|default:"0.00" }}</div>
+                                        <h3>{{ discoteca.nombre_discoteca }}</h3>
+                                        <p>{{ discoteca.descripcion|truncatechars:118 }}</p>
+                                        <div class="night-card-tags">
+                                            {% for genero in discoteca.generos_musicales.all|slice:":3" %}
+                                                <span>{{ genero.nombre_genero }}</span>
+                                            {% empty %}
+                                                <span>Sin genero definido</span>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="catalogo-card__footer">
+                                            <div class="catalogo-card__metrics">
+                                                <span>{{ discoteca.eventos_vigentes }} eventos</span>
+                                                <span>{{ discoteca.promociones_vigentes }} promos</span>
+                                                <span>{{ discoteca.promedio_calificacion|floatformat:1 }} rating</span>
+                                            </div>
+                                            <a class="stretched-link-link" href="{% url 'publico:detalle_discoteca' discoteca.id_discoteca %}">Ver pagina publica</a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        {% empty %}
+                            <div class="col-12" data-reveal="up">
+                                <div class="ambient-empty">
+                                    No se encontraron discotecas con esos filtros.
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

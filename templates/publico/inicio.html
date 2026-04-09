@@ -1,0 +1,279 @@
+{% extends "publico/base_publico.html" %}
+
+{% block title %}Inicio | WASO LA NOCHE{% endblock %}
+
+{% block content %}
+<div class="publico-shell">
+    <section class="hero-waso hero-premium">
+        <div class="container position-relative">
+            <div class="hero-orb hero-orb--uno"></div>
+            <div class="hero-orb hero-orb--dos"></div>
+            <div class="row align-items-center g-5 hero-grid">
+                <div class="col-lg-7" data-reveal="up">
+                    <span class="eyebrow-waso">Guia nocturna para La Paz y El Alto</span>
+                    <h1 class="hero-title-premium">La noche se descubre mejor cuando todo vive en una sola vitrina.</h1>
+                    <p class="hero-text-premium">
+                        Explora discotecas, eventos, promociones, galeria, recomendaciones y ubicaciones reales en una experiencia mas moderna y directa para el visitante.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="btn btn-dorado btn-lg" href="{% url 'publico:lista_discotecas' %}">Explorar discotecas</a>
+                        <a class="btn btn-linea-luz btn-lg" href="{% url 'duenos:registro' %}">Registrar mi discoteca</a>
+                    </div>
+                    <div class="hero-stats" data-reveal="up">
+                        <div class="hero-stat-chip">
+                            <strong data-countup="{{ discotecas_destacadas|length }}">{{ discotecas_destacadas|length }}</strong>
+                            <span>destacadas hoy</span>
+                        </div>
+                        <div class="hero-stat-chip">
+                            <strong data-countup="{{ eventos_destacados|length }}">{{ eventos_destacados|length }}</strong>
+                            <span>eventos visibles</span>
+                        </div>
+                        <div class="hero-stat-chip">
+                            <strong data-countup="{{ promociones_destacadas|length }}">{{ promociones_destacadas|length }}</strong>
+                            <span>promociones activas</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5" data-reveal="up">
+                    <div class="hero-panel-premium">
+                        <div class="hero-panel-top">
+                            <span class="panel-dot"></span>
+                            <span class="panel-dot"></span>
+                            <span class="panel-dot"></span>
+                        </div>
+                        <h2>La ruta nocturna en un vistazo</h2>
+                        <div class="hero-mini-list">
+                            <article>
+                                <small>Busqueda inteligente</small>
+                                <strong>Filtra por ciudad, zona, musica, bebida y precio.</strong>
+                            </article>
+                            <article>
+                                <small>Experiencia real</small>
+                                <strong>Ve eventos, promociones, multimedia y ubicacion en Google Maps.</strong>
+                            </article>
+                            <article>
+                                <small>Opinion publica</small>
+                                <strong>Los visitantes dejan resenas sin crear cuenta.</strong>
+                            </article>
+                        </div>
+                        <div class="hero-panel-pulse">
+                            <span></span>
+                            <p>Plataforma viva para descubrir que discoteca encaja mejor contigo.</p>
+                        </div>
+                        {% if discoteca_estrella %}
+                            <a class="hero-spotlight-card" href="{% url 'publico:detalle_discoteca' discoteca_estrella.id_discoteca %}">
+                                <div class="hero-spotlight-card__meta">
+                                    <span>La mas vista ahora</span>
+                                    <strong>{{ discoteca_estrella.nombre_discoteca }}</strong>
+                                </div>
+                                <div class="hero-spotlight-card__stats">
+                                    <span>{{ discoteca_estrella.ciudad }} · {{ discoteca_estrella.zona }}</span>
+                                    <small>{{ discoteca_estrella.total_visitas }} visitas · {{ discoteca_estrella.promedio_calificacion|floatformat:1 }} de calificacion</small>
+                                </div>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="publico-radar-band">
+        <div class="container">
+            <div class="publico-radar-band__inner" data-reveal="up">
+                <div class="publico-radar-band__copy">
+                    <span class="section-kicker">Radar de la plataforma</span>
+                    <h2>Una portada que ya orienta al visitante antes de buscar.</h2>
+                    <p>
+                        La experiencia publica ahora destaca movimiento real, ciudades activas y volumen de contenido
+                        para que el visitante sienta que esta entrando a una guia viva de la noche.
+                    </p>
+                </div>
+                <div class="publico-radar-band__stats">
+                    <article>
+                        <span>Discotecas</span>
+                        <strong data-countup="{{ total_discotecas_publicas }}">{{ total_discotecas_publicas }}</strong>
+                    </article>
+                    <article>
+                        <span>Eventos activos</span>
+                        <strong data-countup="{{ total_eventos_activos }}">{{ total_eventos_activos }}</strong>
+                    </article>
+                    <article>
+                        <span>Promos activas</span>
+                        <strong data-countup="{{ total_promociones_activas }}">{{ total_promociones_activas }}</strong>
+                    </article>
+                    <article>
+                        <span>Resenas publicas</span>
+                        <strong data-countup="{{ total_resenas_publicas }}">{{ total_resenas_publicas }}</strong>
+                    </article>
+                </div>
+                <div class="publico-radar-band__cities">
+                    {% for ciudad in ciudades_radar %}
+                        <a class="publico-radar-chip" href="{% url 'publico:lista_discotecas' %}?ciudad={{ ciudad.ciudad|urlencode }}">
+                            <span>{{ ciudad.ciudad }}</span>
+                            <strong>{{ ciudad.total }} lugares</strong>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="publico-section">
+        <div class="container">
+            <div class="section-heading" data-reveal="up">
+                <div>
+                    <span class="section-kicker">Curaduria WASO</span>
+                    <h2>Discotecas que ya estan moviendo la noche</h2>
+                </div>
+                <a class="btn btn-outline-dark rounded-pill px-4" href="{% url 'publico:lista_discotecas' %}">Ver todas</a>
+            </div>
+            <div class="row g-4">
+                {% for discoteca in discotecas_destacadas %}
+                    <div class="col-md-6 col-xl-4" data-reveal="up">
+                        <article
+                            class="night-card night-card--marca borde-{{ discoteca.configuracion.estilo_borde|default:'redondeado' }}"
+                            style="
+                                --card-primario: {{ discoteca.configuracion.color_primario|default:'#0d6efd' }};
+                                --card-secundario: {{ discoteca.configuracion.color_secundario|default:'#198754' }};
+                                --card-fondo: {{ discoteca.configuracion.color_fondo|default:'#ffffff' }};
+                                --card-texto: {{ discoteca.configuracion.color_texto|default:'#212529' }};
+                                --logo-focus-x: {{ discoteca.encuadre_logo_x|default:50 }}%;
+                                --logo-focus-y: {{ discoteca.encuadre_logo_y|default:50 }}%;
+                            "
+                        >
+                            <div class="night-card-media">
+                                {% if discoteca.url_logo %}
+                                    <div class="brand-stage">
+                                        <img src="{{ discoteca.url_logo }}" alt="{{ discoteca.nombre_discoteca }}" class="brand-stage__media">
+                                    </div>
+                                {% else %}
+                                    <div class="night-card-fallback">{{ discoteca.nombre_discoteca|slice:":1" }}</div>
+                                {% endif %}
+                                <div class="night-card-overlay">
+                                    <span class="night-chip">{{ discoteca.ciudad }}</span>
+                                    <span class="night-chip night-chip--marca-card">{{ discoteca.total_visitas }} visitas</span>
+                                </div>
+                            </div>
+                            <div class="night-card-body">
+                                <div class="night-card-topline">{{ discoteca.zona }} · Entrada Bs {{ discoteca.precio_entrada|default:"0.00" }}</div>
+                                <h3>{{ discoteca.nombre_discoteca }}</h3>
+                                <p>{{ discoteca.descripcion|truncatechars:120 }}</p>
+                                <div class="night-card-tags">
+                                    {% for genero in discoteca.generos_musicales.all|slice:":3" %}
+                                        <span>{{ genero.nombre_genero }}</span>
+                                    {% empty %}
+                                        <span>Ambiente nocturno</span>
+                                    {% endfor %}
+                                </div>
+                                <div class="night-card-footer">
+                                    <div class="night-card-metrics">
+                                        <span>{{ discoteca.eventos_vigentes }} eventos</span>
+                                        <span>{{ discoteca.promociones_vigentes }} promos</span>
+                                        <span>{{ discoteca.promedio_calificacion|floatformat:1 }} rating</span>
+                                    </div>
+                                    <a class="stretched-link-link" href="{% url 'publico:detalle_discoteca' discoteca.id_discoteca %}">Ver experiencia completa</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                {% empty %}
+                    <div class="col-12" data-reveal="up">
+                        <div class="ambient-empty">Todavia no hay discotecas registradas.</div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="publico-section publico-section-oscura">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-5" data-reveal="up">
+                    <div class="section-heading section-heading-light">
+                        <div>
+                            <span class="section-kicker">Agenda nocturna</span>
+                            <h2>Eventos y promociones con energia propia</h2>
+                        </div>
+                    </div>
+                    <p class="section-copy-light">
+                        Todo lo importante aparece claro: que pasa hoy, que promo sigue vigente y cual discoteca se esta moviendo mas.
+                    </p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-4">
+                        <div class="col-md-6" data-reveal="up">
+                            <div class="ambient-surface ambient-surface--light h-100">
+                                <div class="mini-heading">
+                                    <span class="section-kicker">Eventos</span>
+                                    <h3>Proximos destacados</h3>
+                                </div>
+                                {% for evento in eventos_destacados %}
+                                    <article class="strip-card">
+                                        <div class="strip-card-meta">{{ evento.discoteca.nombre_discoteca }}</div>
+                                        <strong>{{ evento.titulo_evento }}</strong>
+                                        <p>{{ evento.descripcion_evento|truncatechars:90 }}</p>
+                                        <span>{{ evento.fecha_hora_inicio|date:"d/m/Y H:i" }}</span>
+                                    </article>
+                                {% empty %}
+                                    <div class="ambient-empty ambient-empty--light">No hay eventos cargados por el momento.</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6" data-reveal="up">
+                            <div class="ambient-surface ambient-surface--light h-100">
+                                <div class="mini-heading">
+                                    <span class="section-kicker">Promociones</span>
+                                    <h3>Oportunidades activas</h3>
+                                </div>
+                                {% for promocion in promociones_destacadas %}
+                                    <article class="strip-card">
+                                        <div class="strip-card-meta">{{ promocion.discoteca.nombre_discoteca }}</div>
+                                        <strong>{{ promocion.titulo_promocion }}</strong>
+                                        <p>{{ promocion.descripcion_promocion|truncatechars:90 }}</p>
+                                        <span>Hasta {{ promocion.fecha_hora_fin|date:"d/m/Y H:i" }}</span>
+                                    </article>
+                                {% empty %}
+                                    <div class="ambient-empty ambient-empty--light">No hay promociones activas por ahora.</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="publico-section">
+        <div class="container">
+            <div class="section-heading" data-reveal="up">
+                <div>
+                    <span class="section-kicker">Sugerencias</span>
+                    <h2>Recomendaciones hechas para seguir explorando</h2>
+                </div>
+            </div>
+            <div class="row g-4">
+                {% for discoteca in recomendaciones %}
+                    <div class="col-md-6 col-xl-3" data-reveal="up">
+                        <div class="reco-card">
+                            <div class="reco-badge">Match nocturno</div>
+                            <h3>{{ discoteca.nombre_discoteca }}</h3>
+                            <p>{{ discoteca.ciudad }} · {{ discoteca.zona }}</p>
+                            <div class="reco-metrics">
+                                <span>{{ discoteca.eventos_vigentes }} eventos</span>
+                                <span>{{ discoteca.promociones_vigentes }} promos</span>
+                                <span>{{ discoteca.total_visitas }} visitas</span>
+                            </div>
+                            <a class="btn btn-outline-dark btn-sm rounded-pill px-3" href="{% url 'publico:detalle_discoteca' discoteca.id_discoteca %}">Conocer mas</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="col-12" data-reveal="up">
+                        <div class="ambient-empty">Las recomendaciones apareceran cuando existan mas discotecas y visitas.</div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

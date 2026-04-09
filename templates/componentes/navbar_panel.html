@@ -1,0 +1,20 @@
+<nav class="navbar navbar-expand-lg navbar-dark barra-panel sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'panel:dashboard' %}">Panel WASO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPanel">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPanel">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'panel:dashboard' %}">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'panel:mis_discotecas' %}">Mis discotecas</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'publico:lista_discotecas' %}">Ver sitio público</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-3 text-white">
+                <span class="small">Dueño: {{ dueno_autenticado.nombre_completo }}</span>
+                <a class="btn btn-outline-light btn-sm" href="{% url 'duenos:logout' %}">Salir</a>
+            </div>
+        </div>
+    </div>
+</nav>
+

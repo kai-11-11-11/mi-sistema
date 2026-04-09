@@ -1,0 +1,392 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}{{ titulo }} | Panel WASO{% endblock %}
+
+{% block content %}
+<section class="py-4">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-9">
+                <div class="card tarjeta-metrica">
+                    <div class="card-body p-4">
+                        <h1 class="h3 fw-bold mb-3">{{ titulo }}</h1>
+                        <p class="text-muted mb-4">
+                            Completa los datos en bloques claros. Para el mapa basta con escribir bien la direccion y, si quieres precision extra, pegar el enlace de Google Maps.
+                        </p>
+                        <div class="card border-0 shadow-sm mb-4 formulario-seccion">
+                            <div class="card-body p-4">
+                                <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-3">
+                                    <div>
+                                        <h2 class="h5 fw-bold mb-1">Vista previa del encuadre</h2>
+                                        <p class="text-muted mb-0">
+                                            Ajusta la imagen principal para decidir que parte se vera en la portada y en las tarjetas publicas.
+                                        </p>
+                                    </div>
+                                    <div class="small text-muted">
+                                        Horizontal: <strong id="encuadreXValor">{{ formulario.encuadre_logo_x.value|default:50 }}</strong>% ·
+                                        Vertical: <strong id="encuadreYValor">{{ formulario.encuadre_logo_y.value|default:50 }}</strong>%
+                                    </div>
+                                </div>
+                                <div class="recorte-preview-grid">
+                                    <div class="recorte-preview-card">
+                                        <span class="recorte-preview-label">Tarjeta publica</span>
+                                        <div class="recorte-preview-stage">
+                                            <img
+                                                id="previewLogoRecorte"
+                                                src="{% if discoteca and discoteca.url_logo %}{{ discoteca.url_logo }}{% endif %}"
+                                                alt="Vista previa de imagen principal"
+                                                class="recorte-preview-stage__img {% if not discoteca or not discoteca.url_logo %}d-none{% endif %}"
+                                            >
+                                            <div id="previewLogoPlaceholder" class="recorte-preview-stage__placeholder {% if discoteca and discoteca.url_logo %}d-none{% endif %}">
+                                                La vista previa aparecera aqui cuando subas una imagen.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="recorte-preview-card">
+                                        <span class="recorte-preview-label">Portada del detalle</span>
+                                        <div class="recorte-preview-stage recorte-preview-stage--hero">
+                                            <img
+                                                id="previewLogoRecorteHero"
+                                                src="{% if discoteca and discoteca.url_logo %}{{ discoteca.url_logo }}{% endif %}"
+                                                alt="Vista previa de portada"
+                                                class="recorte-preview-stage__img {% if not discoteca or not discoteca.url_logo %}d-none{% endif %}"
+                                            >
+                                            <div id="previewLogoPlaceholderHero" class="recorte-preview-stage__placeholder {% if discoteca and discoteca.url_logo %}d-none{% endif %}">
+                                                Aqui veras la imagen principal como portada.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {% include "componentes/formulario_seccionado.html" with formulario=formulario %}
+                            <div class="card border-0 shadow-sm mb-4 formulario-seccion">
+                                <div class="card-body p-4">
+                                    <h2 class="h5 fw-bold mb-1">Ayuda rapida con Google Maps</h2>
+                                    <p class="text-muted mb-3">
+                                        Si pegas un enlace compartido de Google Maps, el formulario intentara completar direccion, ciudad o zona automaticamente.
+                                    </p>
+                                    <div class="alert alert-primary d-none" id="mapsAutofillFeedback" role="alert"></div>
+                                    <p class="small text-muted mb-3">
+                                        Consejo: funciona mejor con el enlace completo del navegador. Los enlaces cortos como <code>maps.app.goo.gl</code> pueden traer menos datos.
+                                    </p>
+                                    <a class="btn btn-outline-primary" href="#" id="abrirBusquedaMaps">Buscar direccion en Google Maps</a>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary" type="submit">Guardar</button>
+                                <a class="btn btn-outline-secondary" href="{% url 'panel:mis_discotecas' %}">Cancelar</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (() => {
+        const boton = document.getElementById("abrirBusquedaMaps");
+        const campoEnlace = document.getElementById("id_enlace_google_maps");
+        const feedback = document.getElementById("mapsAutofillFeedback");
+        const formulario = campoEnlace ? campoEnlace.closest("form") : null;
+        const campoArchivoLogo = document.getElementById("id_archivo_logo");
+        const campoEncuadreX = document.getElementById("id_encuadre_logo_x");
+        const campoEncuadreY = document.getElementById("id_encuadre_logo_y");
+        const valorEncuadreX = document.getElementById("encuadreXValor");
+        const valorEncuadreY = document.getElementById("encuadreYValor");
+        const previewPrincipal = document.getElementById("previewLogoRecorte");
+        const previewHero = document.getElementById("previewLogoRecorteHero");
+        const previewPlaceholder = document.getElementById("previewLogoPlaceholder");
+        const previewPlaceholderHero = document.getElementById("previewLogoPlaceholderHero");
+        const objetivos = {
+            ciudad: document.getElementById("id_ciudad"),
+            zona: document.getElementById("id_zona"),
+            direccion: document.getElementById("id_direccion"),
+            referencia_direccion: document.getElementById("id_referencia_direccion"),
+        };
+
+        const ciudadesReferencia = ["La Paz", "El Alto"];
+        const zonasReferencia = [
+            "Sopocachi",
+            "San Miguel",
+            "Obrajes",
+            "Calacoto",
+            "Miraflores",
+            "Achumani",
+            "Seguencoma",
+            "Villa Fatima",
+            "Villa Victoria",
+            "Ceja",
+            "Ciudad Satelite",
+            "Villa Dolores",
+            "Senkata",
+            "16 de Julio",
+        ];
+
+        const limpiarTextoMaps = (valor) => {
+            let texto = String(valor || "");
+            try {
+                texto = decodeURIComponent(texto);
+            } catch (error) {
+                texto = texto;
+            }
+
+            return texto
+                .replace(/\+/g, " ")
+                .replace(/\/+/g, " ")
+                .replace(/\s+/g, " ")
+                .trim()
+                .replace(/^,+|,+$/g, "");
+        };
+
+        const obtenerConsultaMaps = (enlace) => {
+            try {
+                const url = new URL(
+                    /^https?:\/\//i.test(enlace.trim()) ? enlace.trim() : `https://${enlace.trim()}`
+                );
+                const parametros = url.searchParams;
+                const claves = ["query", "q", "destination", "daddr"];
+
+                for (const clave of claves) {
+                    const valor = parametros.get(clave);
+                    if (valor && !/^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/.test(valor.trim())) {
+                        return limpiarTextoMaps(valor);
+                    }
+                }
+
+                if (url.pathname.includes("/place/")) {
+                    return limpiarTextoMaps(url.pathname.split("/place/")[1].split("/")[0]);
+                }
+
+                if (url.pathname.includes("/search/")) {
+                    return limpiarTextoMaps(url.pathname.split("/search/")[1].split("/")[0]);
+                }
+            } catch (error) {
+                return "";
+            }
+
+            return "";
+        };
+
+        const detectarCiudad = (consulta) => {
+            const texto = (consulta || "").toLowerCase();
+            return ciudadesReferencia.find((ciudad) => texto.includes(ciudad.toLowerCase())) || "";
+        };
+
+        const detectarZona = (consulta) => {
+            const texto = (consulta || "").toLowerCase();
+            return zonasReferencia.find((zona) => texto.includes(zona.toLowerCase())) || "";
+        };
+
+        const construirSugerencias = (enlace) => {
+            const consulta = obtenerConsultaMaps(enlace);
+            const partes = consulta.split(",").map((parte) => parte.trim()).filter(Boolean);
+            const ciudad = detectarCiudad(consulta);
+            const zona = detectarZona(consulta) || partes.find((parte) => parte !== ciudad && !/\d|#|av\.|avenida|calle/i.test(parte)) || "";
+            const direccion = partes.find((parte) => /\d|#|av\.|avenida|calle/i.test(parte)) || partes[0] || "";
+
+            return {
+                consulta,
+                ciudad,
+                zona: zona === ciudad ? "" : zona,
+                direccion,
+                referencia_direccion: consulta && consulta !== direccion ? consulta : "",
+                esEnlaceCorto: /maps\.app\.goo\.gl/i.test(enlace || ""),
+            };
+        };
+
+        const marcarManual = (campo) => {
+            if (!campo) return;
+            campo.addEventListener("input", () => {
+                delete campo.dataset.mapsAutofill;
+            });
+        };
+
+        Object.values(objetivos).forEach(marcarManual);
+
+        const aplicarValor = (campo, valor) => {
+            if (!campo || !valor) return false;
+            if (campo.value.trim() && campo.dataset.mapsAutofill !== "true") {
+                return false;
+            }
+
+            campo.value = valor;
+            campo.dataset.mapsAutofill = "true";
+            campo.dispatchEvent(new Event("change", { bubbles: true }));
+            return true;
+        };
+
+        const mostrarFeedback = (mensajes, tipo = "primary") => {
+            if (!feedback) return;
+
+            if (!mensajes.length) {
+                feedback.classList.add("d-none");
+                feedback.textContent = "";
+                feedback.classList.remove("alert-primary", "alert-warning", "alert-success");
+                return;
+            }
+
+            feedback.classList.remove("d-none", "alert-primary", "alert-warning", "alert-success");
+            feedback.classList.add(`alert-${tipo}`);
+            feedback.innerHTML = mensajes.join("<br>");
+        };
+
+        const obtenerPosicionEncuadre = () => {
+            const x = campoEncuadreX ? Number(campoEncuadreX.value || 50) : 50;
+            const y = campoEncuadreY ? Number(campoEncuadreY.value || 50) : 50;
+            return `${x}% ${y}%`;
+        };
+
+        const actualizarPreviewEncuadre = () => {
+            const posicion = obtenerPosicionEncuadre();
+            [previewPrincipal, previewHero].forEach((preview) => {
+                if (!preview) return;
+                preview.style.objectPosition = posicion;
+            });
+
+            if (valorEncuadreX && campoEncuadreX) {
+                valorEncuadreX.textContent = campoEncuadreX.value || "50";
+            }
+            if (valorEncuadreY && campoEncuadreY) {
+                valorEncuadreY.textContent = campoEncuadreY.value || "50";
+            }
+        };
+
+        const mostrarPreviewLogo = (src) => {
+            [previewPrincipal, previewHero].forEach((preview) => {
+                if (!preview) return;
+                preview.src = src;
+                preview.classList.remove("d-none");
+            });
+            [previewPlaceholder, previewPlaceholderHero].forEach((placeholder) => {
+                if (!placeholder) return;
+                placeholder.classList.add("d-none");
+            });
+            actualizarPreviewEncuadre();
+        };
+
+        const intentarAutocompletar = () => {
+            if (!campoEnlace || !campoEnlace.value.trim()) {
+                mostrarFeedback([]);
+                return;
+            }
+
+            const sugerencias = construirSugerencias(campoEnlace.value.trim());
+            const completados = [];
+
+            if (aplicarValor(objetivos.ciudad, sugerencias.ciudad)) {
+                completados.push(`Ciudad: <strong>${sugerencias.ciudad}</strong>`);
+            }
+            if (aplicarValor(objetivos.zona, sugerencias.zona)) {
+                completados.push(`Zona: <strong>${sugerencias.zona}</strong>`);
+            }
+            if (aplicarValor(objetivos.direccion, sugerencias.direccion)) {
+                completados.push(`Direccion: <strong>${sugerencias.direccion}</strong>`);
+            }
+            if (aplicarValor(objetivos.referencia_direccion, sugerencias.referencia_direccion)) {
+                completados.push("Se actualizo la referencia de ubicacion.");
+            }
+
+            if (completados.length) {
+                mostrarFeedback(
+                    ["Se completaron datos automaticamente desde Google Maps:", ...completados],
+                    "success"
+                );
+                return;
+            }
+
+            if (sugerencias.esEnlaceCorto) {
+                mostrarFeedback(
+                    [
+                        "Se detecto un enlace corto de Google Maps.",
+                        "Si no se llenan los campos, abre el enlace y copia la URL completa del navegador.",
+                    ],
+                    "warning"
+                );
+                return;
+            }
+
+            mostrarFeedback(
+                [
+                    "No se pudieron sugerir campos automaticamente con ese enlace.",
+                    "Aun asi se guardaran las coordenadas si el enlace las contiene.",
+                ],
+                "primary"
+            );
+        };
+
+        if (boton) {
+            boton.addEventListener("click", (event) => {
+                event.preventDefault();
+                const ids = ["id_nombre_discoteca", "id_direccion", "id_zona", "id_ciudad", "id_referencia_direccion"];
+                const partes = ids
+                    .map((id) => document.getElementById(id))
+                    .filter((elemento) => elemento && elemento.value.trim())
+                    .map((elemento) => elemento.value.trim());
+
+                if (!partes.length) {
+                    alert("Primero escribe al menos la direccion o la zona para buscar en Google Maps.");
+                    return;
+                }
+
+                const consulta = encodeURIComponent(partes.join(", "));
+                window.open(`https://www.google.com/maps/search/?api=1&query=${consulta}`, "_blank");
+            });
+        }
+
+        if (campoEnlace) {
+            let temporizadorAutocompletar = null;
+            const programarAutocompletado = () => {
+                window.clearTimeout(temporizadorAutocompletar);
+                temporizadorAutocompletar = window.setTimeout(intentarAutocompletar, 180);
+            };
+
+            campoEnlace.addEventListener("change", intentarAutocompletar);
+            campoEnlace.addEventListener("blur", intentarAutocompletar);
+            campoEnlace.addEventListener("input", programarAutocompletado);
+            campoEnlace.addEventListener("paste", () => {
+                window.setTimeout(intentarAutocompletar, 60);
+            });
+
+            if (campoEnlace.value.trim()) {
+                window.setTimeout(intentarAutocompletar, 100);
+            }
+        }
+
+        if (formulario) {
+            formulario.addEventListener("submit", () => {
+                intentarAutocompletar();
+            });
+        }
+
+        if (campoEncuadreX) {
+            campoEncuadreX.addEventListener("input", actualizarPreviewEncuadre);
+        }
+        if (campoEncuadreY) {
+            campoEncuadreY.addEventListener("input", actualizarPreviewEncuadre);
+        }
+        actualizarPreviewEncuadre();
+
+        if (campoArchivoLogo) {
+            campoArchivoLogo.addEventListener("change", () => {
+                const archivo = campoArchivoLogo.files && campoArchivoLogo.files[0];
+                if (!archivo) {
+                    return;
+                }
+
+                const lector = new FileReader();
+                lector.onload = (evento) => {
+                    mostrarPreviewLogo(evento.target.result);
+                };
+                lector.readAsDataURL(archivo);
+            });
+        }
+    })();
+</script>
+{% endblock %}
