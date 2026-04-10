@@ -1,6 +1,6 @@
 {% extends "publico/base_publico.html" %}
 
-{% block title %}Registro de dueno | WASO LA NOCHE{% endblock %}
+{% block title %}Registro de dueño | BUSCAMOS PARRY{% endblock %}
 
 {% block content %}
 <section class="auth-shell">
@@ -8,11 +8,11 @@
         <div class="row g-4 align-items-stretch justify-content-center">
             <div class="col-lg-5" data-reveal="up">
                 <div class="auth-showcase auth-showcase--warm">
-                    <span class="section-kicker">Registro de dueno</span>
+                    <span class="section-kicker">Registro de dueño</span>
                     <h1>Crea tu acceso y empieza a mostrar tu discoteca con una mejor vitrina digital.</h1>
                     <p>
-                        Tu cuenta te permitira administrar la identidad del local, catalogos, multimedia,
-                        agenda y visibilidad publica dentro de WASO LA NOCHE.
+                        Tu cuenta te permitirá administrar la identidad del local, catálogos, multimedia,
+                        agenda y visibilidad pública dentro de BUSCAMOS PARRY.
                     </p>
                     <div class="auth-showcase__list">
                         <article>
@@ -25,7 +25,7 @@
                         </article>
                         <article>
                             <strong>Control de reportes</strong>
-                            <span>Ve visitas, resenas y rendimiento de tus discotecas en un solo lugar.</span>
+                            <span>Ve visitas, reseñas y rendimiento de tus discotecas en un solo lugar.</span>
                         </article>
                     </div>
                 </div>
@@ -33,9 +33,9 @@
             <div class="col-lg-6" data-reveal="up">
                 <div class="auth-card">
                     <span class="section-kicker">Alta de cuenta</span>
-                    <h2>Registro de dueno</h2>
+                    <h2>Registro de dueño</h2>
                     <p class="text-muted">
-                        Crea tu acceso para administrar una o varias discotecas dentro de WASO LA NOCHE.
+                        Crea tu acceso para administrar una o varias discotecas dentro de BUSCAMOS PARRY.
                     </p>
                     <form method="post">
                         {% csrf_token %}
@@ -51,4 +51,73 @@
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+{{ block.super }}
+<script>
+(function() {
+    'use strict';
+
+    function enforceFilter(fieldBaseName, filterType) {
+        let field = document.querySelector(`input[name="${fieldBaseName}"]`);
+        if (!field) {
+            field = document.getElementById(`id_${fieldBaseName}`);
+        }
+        if (!field) {
+            console.error(`No se encontró el campo: "${fieldBaseName}". Verifica name o id.`);
+            return;
+        }
+        console.log(`Filtro aplicado: ${fieldBaseName} (${filterType})`);
+        function cleanValue(value) {
+            if (filterType === 'letras') {
+                return value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]/g, '');
+            } else if (filterType === 'digitos') {
+                return value.replace(/\D/g, '');
+            }
+            return value;
+        }
+        field.addEventListener('beforeinput', function(e) {
+            if (e.inputType === 'insertText' && e.data) {
+                const newChar = e.data;
+                let allow = true;
+                if (filterType === 'letras') {
+                    allow = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s]$/.test(newChar);
+                } else if (filterType === 'digitos') {
+                    allow = /^[0-9]$/.test(newChar);
+                }
+                if (!allow) {
+                    e.preventDefault();
+                    console.log(`⛔ Bloqueado carácter: "${newChar}" en ${fieldBaseName}`);
+                }
+            }
+        });
+        field.addEventListener('input', function() {
+            const original = this.value;
+            const cleaned = cleanValue(original);
+            if (original !== cleaned) {
+                this.value = cleaned;
+            }
+        });
+        field.addEventListener('blur', function() {
+            const original = this.value;
+            const cleaned = cleanValue(original);
+            if (original !== cleaned) {
+                this.value = cleaned;
+            }
+        });
+        const original = field.value;
+        const cleaned = cleanValue(original);
+        if (original !== cleaned) {
+            field.value = cleaned;
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        enforceFilter('nombres', 'letras');
+        enforceFilter('apellidos', 'letras');
+        enforceFilter('telefono', 'digitos');
+    });
+
+})();
+</script>
 {% endblock %}

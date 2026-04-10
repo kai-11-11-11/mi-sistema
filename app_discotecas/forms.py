@@ -27,21 +27,22 @@ class DiscotecaForm(FormularioBootstrapMixin, forms.ModelForm):
     archivo_logo = forms.FileField(
         label="Subir logo o imagen principal",
         required=False,
-        help_text="Sube una imagen representativa. Tambien puede ser el logo de tu discoteca.",
+        help_text="Sube una imagen representativa. También puede ser el logo de tu discoteca.",
         widget=forms.FileInput(attrs={"accept": "image/*,.jpg,.jpeg,.png,.webp,.gif,.avif,.svg"}),
     )
     enlace_google_maps = forms.URLField(
         label="Enlace de Google Maps",
         required=False,
         help_text=(
-            "Opcional. Pega aqui el enlace compartido de Google Maps. El formulario intentara completar direccion, ciudad o zona automaticamente."
+            "Opcional. Pega aquí el enlace compartido de Google Maps. "
+            "El formulario intentará completar dirección, ciudad o zona automáticamente."
         ),
     )
 
     secciones_config = [
         {
             "titulo": "Identidad de la discoteca",
-            "descripcion": "Lo principal que vera el visitante al entrar a tu pagina publica.",
+            "descripcion": "Lo principal que verá el visitante al entrar a tu página pública.",
             "campos": [
                 ("nombre_discoteca", 6),
                 ("archivo_logo", 6),
@@ -51,8 +52,8 @@ class DiscotecaForm(FormularioBootstrapMixin, forms.ModelForm):
             ],
         },
         {
-            "titulo": "Ubicacion guiada",
-            "descripcion": "Escribe la direccion como la buscarias en Google Maps. No hace falta llenar latitud o longitud manualmente.",
+            "titulo": "Ubicación guiada",
+            "descripcion": "Escribe la dirección como la buscarías en Google Maps. No hace falta llenar latitud o longitud manualmente.",
             "campos": [
                 ("ciudad", 4),
                 ("zona", 4),
@@ -62,8 +63,8 @@ class DiscotecaForm(FormularioBootstrapMixin, forms.ModelForm):
             ],
         },
         {
-            "titulo": "Contacto y operacion",
-            "descripcion": "Estos datos ayudan al visitante a saber como comunicarse y cuando asistir.",
+            "titulo": "Contacto y operación",
+            "descripcion": "Estos datos ayudan al visitante a saber cómo comunicarse y cuándo asistir.",
             "campos": [
                 ("telefono_contacto", 4),
                 ("whatsapp_contacto", 4),
@@ -88,61 +89,115 @@ class DiscotecaForm(FormularioBootstrapMixin, forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        return
+
+        # ========== NOMBRE DISCOTECA ==========
+        self.fields["nombre_discoteca"].widget.attrs.update({
+            "placeholder": "Ej. Waso Club",
+            "pattern": "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]+",
+            "title": "Solo letras, números y espacios.",
+            "class": "form-control",
+            # Filtro inline: elimina cualquier carácter no permitido
+            "oninput": "this.value = this.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]/g, '')",
+        })
+
+        # ========== CIUDAD ==========
+        self.fields["ciudad"].widget.attrs.update({
+            "placeholder": "Ej. La Paz o El Alto",
+            "pattern": "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\\s]+",
+            "title": "Solo letras y espacios.",
+            "class": "form-control",
+            "oninput": "this.value = this.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ\\s]/g, '')",
+        })
+
+        # ========== ZONA ==========
+        self.fields["zona"].widget.attrs.update({
+            "placeholder": "Ej. Sopocachi, San Miguel, Ceja",
+            "pattern": "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]+",
+            "title": "Solo letras, números y espacios.",
+            "class": "form-control",
+            "oninput": "this.value = this.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]/g, '')",
+        })
+
+        # ========== DIRECCIÓN (no se bloquean caracteres, solo normalización en backend) ==========
+        self.fields["direccion"].widget.attrs.update({
+            "placeholder": "Ej. Av. Sánchez Lima #2450",
+            "class": "form-control",
+        })
+
+        # ========== REFERENCIA DIRECCIÓN ==========
+        self.fields["referencia_direccion"].widget.attrs.update({
+            "placeholder": "Ej. Frente a la plaza, al lado de la estación, segundo piso, etc.",
+            "class": "form-control",
+        })
+
+        # ========== ENLACE GOOGLE MAPS ==========
+        self.fields["enlace_google_maps"].widget.attrs.update({
+            "placeholder": "Pega aquí el enlace compartido de Google Maps",
+            "class": "form-control",
+            "data-google-maps-autofill": "true",
+        })
+
+        # ========== ENCUADRE LOGO ==========
+        self.fields["encuadre_logo_x"].widget.attrs.update({
+            "class": "form-range",
+            "data-encuadre-x": "true",
+        })
+        self.fields["encuadre_logo_y"].widget.attrs.update({
+            "class": "form-range",
+            "data-encuadre-y": "true",
+        })
         self.fields["encuadre_logo_x"].label = "Encuadre horizontal de la imagen"
         self.fields["encuadre_logo_y"].label = "Encuadre vertical de la imagen"
         self.fields["encuadre_logo_x"].help_text = (
-            "Mueve la imagen de izquierda a derecha para decidir que parte se vera mejor."
+            "Mueve la imagen de izquierda a derecha para decidir qué parte se verá mejor."
         )
         self.fields["encuadre_logo_y"].help_text = (
             "Mueve la imagen de arriba hacia abajo para elegir el mejor encuadre."
         )
-        self.fields["nombre_discoteca"].widget.attrs.setdefault("placeholder", "Ej. Waso Club")
-        self.fields["nombre_discoteca"].widget.attrs["pattern"] = "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]+"
-        self.fields["descripcion"].widget.attrs.setdefault(
-            "placeholder",
-            "Cuenta brevemente el ambiente, el publico y la propuesta de la discoteca.",
-        )
-        self.fields["ciudad"].widget.attrs.setdefault("placeholder", "Ej. La Paz o El Alto")
-        self.fields["ciudad"].widget.attrs["pattern"] = "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\\s]+"
-        self.fields["zona"].widget.attrs.setdefault("placeholder", "Ej. Sopocachi, San Miguel, Ceja")
-        self.fields["zona"].widget.attrs["pattern"] = "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]+"
-        self.fields["direccion"].widget.attrs.setdefault("placeholder", "Ej. Av. Sanchez Lima #2450")
-        self.fields["referencia_direccion"].widget.attrs.setdefault(
-            "placeholder",
-            "Ej. Frente a la plaza, al lado de la estacion, segundo piso, etc.",
-        )
-        self.fields["enlace_google_maps"].widget.attrs.update(
-            {
-                "placeholder": "Pega aqui el enlace compartido de Google Maps",
-                "data-google-maps-autofill": "true",
-            }
-        )
-        self.fields["encuadre_logo_x"].widget.attrs.update({"class": "form-range", "data-encuadre-x": "true"})
-        self.fields["encuadre_logo_y"].widget.attrs.update({"class": "form-range", "data-encuadre-y": "true"})
-        self.fields["telefono_contacto"].widget.attrs.setdefault("placeholder", "Telefono de contacto")
-        self.fields["whatsapp_contacto"].widget.attrs.setdefault("placeholder", "Numero de WhatsApp")
-        self.fields["telefono_contacto"].widget.attrs["placeholder"] = "Ej. 76543210 o 59176543210"
-        self.fields["whatsapp_contacto"].widget.attrs["placeholder"] = "Ej. 76543210 o 59176543210"
-        self.fields["telefono_contacto"].widget.attrs["type"] = "tel"
-        self.fields["whatsapp_contacto"].widget.attrs["type"] = "tel"
-        self.fields["telefono_contacto"].widget.attrs["inputmode"] = "numeric"
-        self.fields["whatsapp_contacto"].widget.attrs["inputmode"] = "numeric"
-        self.fields["telefono_contacto"].widget.attrs["pattern"] = "[1-9][0-9]{7,14}"
-        self.fields["whatsapp_contacto"].widget.attrs["pattern"] = "[1-9][0-9]{7,14}"
-        self.fields["telefono_contacto"].widget.attrs["maxlength"] = "15"
-        self.fields["whatsapp_contacto"].widget.attrs["maxlength"] = "15"
-        self.fields["telefono_contacto"].widget.attrs["autocomplete"] = "tel"
-        self.fields["whatsapp_contacto"].widget.attrs["autocomplete"] = "tel"
-        self.fields["telefono_contacto"].widget.attrs["data-solo-digitos"] = "true"
-        self.fields["whatsapp_contacto"].widget.attrs["data-solo-digitos"] = "true"
+
+        # ========== DESCRIPCIÓN (texto libre) ==========
+        self.fields["descripcion"].widget.attrs.update({
+            "placeholder": "Cuenta brevemente el ambiente, el público y la propuesta de la discoteca.",
+            "class": "form-control",
+        })
+
+        # ========== TELÉFONO CONTACTO ==========
+        self.fields["telefono_contacto"].widget.attrs.update({
+            "placeholder": "Ej. 76543210 o 59176543210",
+            "type": "tel",
+            "inputmode": "numeric",
+            "pattern": "[1-9][0-9]{7,14}",
+            "maxlength": "15",
+            "autocomplete": "tel",
+            "title": "Ingrese solo números, entre 8 y 15 dígitos. No puede iniciar con 0.",
+            "class": "form-control",
+            "data-solo-digitos": "true",
+            "oninput": "this.value = this.value.replace(/\\D/g, '')",
+        })
         self.fields["telefono_contacto"].help_text = (
-            "El visitante podra tocar este dato para llamar directamente. Escribe solo numeros y no puede iniciar en 0."
-        )
-        self.fields["whatsapp_contacto"].help_text = (
-            "El visitante podra abrir este numero en WhatsApp. Escribe solo numeros y no puede iniciar en 0."
+            "El visitante podrá tocar este dato para llamar directamente. Escribe solo números y no puede iniciar en 0."
         )
 
+        # ========== WHATSAPP CONTACTO ==========
+        self.fields["whatsapp_contacto"].widget.attrs.update({
+            "placeholder": "Ej. 76543210 o 59176543210",
+            "type": "tel",
+            "inputmode": "numeric",
+            "pattern": "[1-9][0-9]{7,14}",
+            "maxlength": "15",
+            "autocomplete": "tel",
+            "title": "Ingrese solo números, entre 8 y 15 dígitos. No puede iniciar con 0.",
+            "class": "form-control",
+            "data-solo-digitos": "true",
+            "oninput": "this.value = this.value.replace(/\\D/g, '')",
+        })
+        self.fields["whatsapp_contacto"].help_text = (
+            "El visitante podrá abrir este número en WhatsApp. Escribe solo números y no puede iniciar en 0."
+        )
+
+        # El precio y horas ya tienen widgets adecuados (number/time)
+
+    # ========== MÉTODOS DE LIMPIEZA (BACKEND) ==========
     def clean_nombre_discoteca(self):
         return validar_alfanumerico_simple(self.cleaned_data["nombre_discoteca"], "Nombre de discoteca")
 
@@ -162,10 +217,10 @@ class DiscotecaForm(FormularioBootstrapMixin, forms.ModelForm):
         return normalizar_espacios(self.cleaned_data.get("descripcion"))
 
     def clean_telefono_contacto(self):
-        return validar_numero_contacto(self.cleaned_data.get("telefono_contacto"), "Telefono de contacto")
+        return validar_numero_contacto(self.cleaned_data.get("telefono_contacto"), "Teléfono de contacto")
 
     def clean_whatsapp_contacto(self):
-        return validar_numero_contacto(self.cleaned_data.get("whatsapp_contacto"), "Numero de WhatsApp")
+        return validar_numero_contacto(self.cleaned_data.get("whatsapp_contacto"), "Número de WhatsApp")
 
     def clean_archivo_logo(self):
         return validar_archivo_imagen(self.cleaned_data.get("archivo_logo"))
@@ -273,17 +328,17 @@ class ConfiguracionPaginaDiscotecaForm(FormularioBootstrapMixin, forms.ModelForm
     secciones_config = [
         {
             "titulo": "Colores principales",
-            "descripcion": "Define la personalidad visual de tu pagina publica.",
+            "descripcion": "Define la personalidad visual de tu página pública.",
             "campos": [("color_primario", 6), ("color_secundario", 6), ("color_fondo", 6), ("color_texto", 6)],
         },
         {
             "titulo": "Estilo visual",
-            "descripcion": "El sistema aplicara este borde a la portada y a varios bloques destacados.",
+            "descripcion": "El sistema aplicará este borde a la portada y a varios bloques destacados.",
             "campos": [("estilo_borde", 12)],
         },
         {
             "titulo": "Bloques visibles",
-            "descripcion": "Activa u oculta secciones segun lo que quieras mostrar al visitante.",
+            "descripcion": "Activa u oculta secciones según lo que quieras mostrar al visitante.",
             "campos": [("mostrar_eventos", 4), ("mostrar_promociones", 4), ("mostrar_galeria", 4)],
         },
     ]
@@ -313,13 +368,13 @@ class ConfiguracionPaginaDiscotecaForm(FormularioBootstrapMixin, forms.ModelForm
             self.fields[nombre].widget.attrs["class"] = "form-control form-control-color w-100"
         self.fields["mostrar_eventos"].label = "Mostrar eventos"
         self.fields["mostrar_promociones"].label = "Mostrar promociones"
-        self.fields["mostrar_galeria"].label = "Mostrar galeria"
+        self.fields["mostrar_galeria"].label = "Mostrar galería"
 
 
 class GestionarGenerosForm(FormularioBootstrapMixin, forms.Form):
     secciones_config = [
         {
-            "titulo": "Seleccion de generos",
+            "titulo": "Selección de géneros",
             "descripcion": "Marca los estilos musicales que mejor representan a tu discoteca.",
             "campos": [("generos_musicales", 12)],
         }
@@ -341,22 +396,22 @@ class GestionarTiposBebidaForm(FormularioBootstrapMixin, forms.Form):
     secciones_config = [
         {
             "titulo": "Barra y bebidas",
-            "descripcion": "Escribe las bebidas o categorias principales de tu discoteca. La foto de la cartelera puedes subirla en multimedia.",
+            "descripcion": "Escribe las bebidas o categorías principales de tu discoteca. La foto de la cartelera puedes subirla en multimedia.",
             "campos": [("bebidas_ofrecidas", 12)],
         }
     ]
 
     bebidas_ofrecidas = forms.CharField(
-        label="Bebidas o categorias de barra",
+        label="Bebidas o categorías de barra",
         required=False,
         widget=forms.Textarea(
             attrs={
                 "rows": 5,
-                "placeholder": "Ej. Cerveza, whisky, vodka, ron, cocteles de la casa, shots, combos VIP",
+                "placeholder": "Ej. Cerveza, whisky, vodka, ron, cócteles de la casa, shots, combos VIP",
             }
         ),
         help_text=(
-            "Puedes escribir una lista separada por comas o por lineas. Si tienes una foto de la cartelera, subela en la seccion Multimedia."
+            "Puedes escribir una lista separada por comas o por líneas. Si tienes una foto de la cartelera, súbela en la sección Multimedia."
         ),
     )
 
@@ -378,48 +433,32 @@ class NuevoGeneroCatalogoForm(FormularioBootstrapMixin, forms.ModelForm):
     class Meta:
         model = GeneroMusical
         fields = ["nombre_genero"]
-        labels = {"nombre_genero": "Nuevo genero musical"}
+        labels = {"nombre_genero": "Nuevo género musical"}
         help_texts = {
             "nombre_genero": "Escribe el nombre tal como quieras verlo en el sistema, por ejemplo: Tech House, Trap Latino o Electro Cumbia.",
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["nombre_genero"].widget.attrs.update(
-            {
-                "placeholder": "Ej. Tech House, Trap Latino, Morenada Fusion",
-                "maxlength": "80",
-                "pattern": "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]+",
-            }
-        )
+        self.fields["nombre_genero"].widget.attrs.update({
+            "placeholder": "Ej. Tech House, Trap Latino, Morenada Fusión",
+            "maxlength": "80",
+            "pattern": "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]+",
+            "title": "Solo letras, números y espacios.",
+            "class": "form-control",
+            "oninput": "this.value = this.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]/g, '')",
+        })
 
     def clean_nombre_genero(self):
-        nombre = validar_alfanumerico_simple(self.cleaned_data["nombre_genero"], "Genero musical")
+        nombre = validar_alfanumerico_simple(self.cleaned_data["nombre_genero"], "Género musical")
         if len(nombre) < 2:
-            raise forms.ValidationError("Escribe un genero mas descriptivo.")
+            raise forms.ValidationError("Escribe un género más descriptivo.")
         return nombre
 
 
 class NuevoTipoBebidaCatalogoForm(FormularioBootstrapMixin, forms.Form):
+    # Nota: Este formulario parece estar incompleto en el original; lo dejo tal cual.
     pass
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        return
-        self.fields["nombre_tipo_bebida"].widget.attrs.update(
-            {
-                "placeholder": "Ej. Gin, Singani, Aperitivos, Mocktails",
-                "maxlength": "80",
-                "pattern": "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]+",
-            }
-        )
-
-    def clean_nombre_tipo_bebida(self):
-        return ""
-        nombre = validar_alfanumerico_simple(self.cleaned_data["nombre_tipo_bebida"], "Tipo de bebida")
-        if len(nombre) < 2:
-            raise forms.ValidationError("Escribe una categoria de bebida mas descriptiva.")
-        return nombre
 
 
 class MultimediaDiscotecaForm(FormularioBootstrapMixin, forms.ModelForm):
@@ -447,8 +486,8 @@ class MultimediaDiscotecaForm(FormularioBootstrapMixin, forms.ModelForm):
             ],
         },
         {
-            "titulo": "Presentacion",
-            "descripcion": "Controla el orden en el que se mostrara este recurso dentro de la pagina publica.",
+            "titulo": "Presentación",
+            "descripcion": "Controla el orden en el que se mostrará este recurso dentro de la página pública.",
             "campos": [("es_portada", 6), ("orden_visualizacion", 6)],
         },
     ]
@@ -467,11 +506,16 @@ class MultimediaDiscotecaForm(FormularioBootstrapMixin, forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["titulo_multimedia"].widget.attrs.setdefault("placeholder", "Ej. Portada principal, pista central, DJ invitado")
-        self.fields["titulo_multimedia"].widget.attrs["pattern"] = "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]+"
+        self.fields["titulo_multimedia"].widget.attrs.update({
+            "placeholder": "Ej. Portada principal, pista central, DJ invitado",
+            "pattern": "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]+",
+            "title": "Solo letras, números y espacios.",
+            "class": "form-control",
+            "oninput": "this.value = this.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]/g, '')",
+        })
 
     def clean_titulo_multimedia(self):
-        return validar_alfanumerico_simple(self.cleaned_data["titulo_multimedia"], "Titulo multimedia")
+        return validar_alfanumerico_simple(self.cleaned_data["titulo_multimedia"], "Título multimedia")
 
     def clean_archivo_multimedia(self):
         archivo = self.cleaned_data.get("archivo_multimedia")
@@ -550,8 +594,6 @@ class FiltroDiscotecaForm(FormularioBootstrapMixin, forms.Form):
 
         self.fields["ciudad"].choices = [("", "Todas")] + [(ciudad, ciudad) for ciudad in ciudades if ciudad]
         self.fields["zona"].choices = [("", "Todas")] + [(zona, zona) for zona in zonas if zona]
-        self.fields["tipo_bebida"].widget.attrs.update(
-            {
-                "placeholder": "Ej. cerveza, whisky, cocteles, shots",
-            }
-        )
+        self.fields["tipo_bebida"].widget.attrs.update({
+            "placeholder": "Ej. cerveza, whisky, cócteles, shots",
+        })

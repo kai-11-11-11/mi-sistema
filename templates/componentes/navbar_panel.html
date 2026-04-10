@@ -1,20 +1,39 @@
-<nav class="navbar navbar-expand-lg navbar-dark barra-panel sticky-top">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="{% url 'panel:dashboard' %}">Panel WASO</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPanel">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="menuPanel">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link" href="{% url 'panel:dashboard' %}">Dashboard</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'panel:mis_discotecas' %}">Mis discotecas</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'publico:lista_discotecas' %}">Ver sitio público</a></li>
-            </ul>
-            <div class="d-flex align-items-center gap-3 text-white">
-                <span class="small">Dueño: {{ dueno_autenticado.nombre_completo }}</span>
-                <a class="btn btn-outline-light btn-sm" href="{% url 'duenos:logout' %}">Salir</a>
+{% with actual=request.resolver_match.url_name %}
+    <nav class="navbar navbar-expand-lg navbar-dark barra-principal sticky-top navbar-publica-premium">
+        <div class="container">
+            <a class="navbar-brand marca-waso" href="{% url 'publico:inicio' %}">
+                <span class="marca-waso__sello">PR</span>
+                <span>
+                    <strong>BUSCAMOS</strong>
+                    <small>PARRY</small>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPublico">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPublico">
+                <div class="nav-publica-status d-none d-xl-flex">
+                    <span>La Paz y El Alto</span>
+                    <strong>Explora discotecas, promos, eventos y ubicaciones reales en una sola vitrina.</strong>
+                </div>
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 nav-publica-links">
+                    <li class="nav-item">
+                        <a class="nav-link {% if actual == 'inicio' %}is-active{% endif %}" href="{% url 'publico:inicio' %}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if actual == 'lista_discotecas' or actual == 'detalle_discoteca' %}is-active{% endif %}" href="{% url 'publico:lista_discotecas' %}">Discotecas</a>
+                    </li>
+                </ul>
+                <div class="d-flex gap-2 acciones-navbar-publica">
+                    {% if dueno_autenticado %}
+                        <a class="btn btn-dorado btn-sm" href="{% url 'panel:dashboard' %}">Mi panel</a>
+                        <a class="btn btn-outline-light btn-sm" href="{% url 'duenos:logout' %}">Cerrar sesion</a>
+                    {% else %}
+                        <a class="btn btn-vidrio btn-sm" href="{% url 'duenos:login' %}">Ingreso dueño</a>
+                        <a class="btn btn-dorado btn-sm" href="{% url 'duenos:registro' %}">Registrar discoteca</a>
+                    {% endif %}
+                </div>
             </div>
         </div>
-    </div>
-</nav>
-
+    </nav>
+{% endwith %}
