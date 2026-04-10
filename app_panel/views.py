@@ -1,9 +1,10 @@
 from django.contrib import messages
-from django.db.models import Avg, Count
+from django.db.models import Avg, Count, Max
 from django.shortcuts import redirect, render
 from django.urls import reverse
 
 from config.decoradores import dueno_requerido
+from config.recursos import guardar_archivo_subido
 
 from app_discotecas.catalogos_visuales import (
     clasificar_opciones_catalogo,
@@ -12,14 +13,14 @@ from app_discotecas.catalogos_visuales import (
     construir_tarjetas_libres,
 )
 from app_discotecas.forms import (
+    CatalogoImagenesForm,
     ConfiguracionPaginaDiscotecaForm,
     DiscotecaForm,
     GestionarGenerosForm,
-    GestionarTiposBebidaForm,
     MultimediaDiscotecaForm,
     NuevoGeneroCatalogoForm,
 )
-from app_discotecas.models import Discoteca, GeneroMusical
+from app_discotecas.models import Discoteca, GeneroMusical, ImagenCatalogoDiscoteca
 from app_eventos.forms import EventoForm
 from app_promociones.forms import PromocionForm
 
@@ -131,6 +132,7 @@ def detalle_discoteca_panel(request, id_discoteca):
         "eventos": discoteca.eventos.all(),
         "promociones": discoteca.promociones.all(),
         "multimedia": discoteca.multimedia.all(),
+        "catalogo_imagenes": discoteca.catalogo_imagenes.all(),
         "total_resenas": discoteca.resenas.count(),
         "total_visitas": discoteca.visitas.count(),
         "promedio_estrellas": discoteca.resenas.aggregate(promedio=Avg("puntuacion_estrellas")).get("promedio"),
@@ -220,26 +222,65 @@ def editar_generos_discoteca(request, id_discoteca):
 @dueno_requerido
 def editar_tipos_bebida_discoteca(request, id_discoteca):
     discoteca = obtener_discoteca_del_dueno(request.dueno_autenticado, id_discoteca)
-    formulario = GestionarTiposBebidaForm(
-        request.POST or None,
-        initial={"bebidas_ofrecidas": discoteca.bebidas_ofrecidas},
-    )
+    imagenes_catalogo = discoteca.catalogo_imagenes.all()
+    formulario_catalogo = CatalogoImagenesForm()
 
-    if request.method == "POST" and formulario.is_valid():
-        discoteca.bebidas_ofrecidas = formulario.cleaned_data["bebidas_ofrecidas"]
-        discoteca.save(update_fields=["bebidas_ofrecidas"])
-        messages.success(request, "La informacion de barra y bebidas fue actualizada.")
-        return redirect("panel:detalle_discoteca", id_discoteca=discoteca.pk)
+    if request.method == "POST":
+        accion = request.POST.get("accion")
+        if accion == "subir_catalogo":
+            formulario_catalogo = CatalogoImagenesForm(request.POST, request.FILES)
+            if formulario_catalogo.is_valid():
+                archivos = formulario_catalogo.cleaned_data.get("imagenes_catalogo") or []
+                if not archivos:
+                    messages.error(request, "Debes seleccionar al menos una imagen para el catalogo.")
+                else:
+                    total_actual = imagenes_catalogo.count()
+                    if total_actual + len(archivos) > 1:
+                        messages.error(
+                            request,
+                            "Solo puedes tener 1 imagen en el catalogo por ahora. Elimina la actual para subir otra.",
+                        )
+                    else:
+                        orden_base = (
+                            imagenes_catalogo.aggregate(max_orden=Max("orden_visualizacion")).get("max_orden") or 0
+                        )
+                        for indice, archivo in enumerate(archivos, start=1):
+                            url_imagen = guardar_archivo_subido(archivo, "catalogo_discotecas")
+                            ImagenCatalogoDiscoteca.objects.create(
+                                discoteca=discoteca,
+                                url_imagen=url_imagen,
+                                orden_visualizacion=orden_base + indice,
+                            )
+                        if not discoteca.bebidas_ofrecidas:
+                            discoteca.bebidas_ofrecidas = "Catalogo en imagenes"
+                            discoteca.save(update_fields=["bebidas_ofrecidas"])
+                        messages.success(request, "Las imagenes del catalogo fueron cargadas.")
+                        return redirect("panel:tipos_bebida_discoteca", id_discoteca=discoteca.pk)
 
     return render(
         request,
         "panel/form_tipos_bebida.html",
         {
             "discoteca": discoteca,
-            "formulario": formulario,
             "bebidas_visual": construir_tarjetas_libres(discoteca.bebidas_lista, "bebida"),
+            "formulario_catalogo": formulario_catalogo,
+            "imagenes_catalogo": imagenes_catalogo,
+            "total_catalogo": imagenes_catalogo.count(),
         },
     )
+
+
+@dueno_requerido
+def eliminar_imagen_catalogo(request, id_discoteca, id_imagen):
+    discoteca = obtener_discoteca_del_dueno(request.dueno_autenticado, id_discoteca)
+    imagen = ImagenCatalogoDiscoteca.objects.filter(
+        discoteca=discoteca,
+        id_imagen_catalogo=id_imagen,
+    ).first()
+    if request.method == "POST" and imagen:
+        imagen.delete()
+        messages.success(request, "La imagen del catalogo fue eliminada.")
+    return redirect("panel:tipos_bebida_discoteca", id_discoteca=discoteca.pk)
 
 
 @dueno_requerido

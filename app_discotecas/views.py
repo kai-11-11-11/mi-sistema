@@ -142,6 +142,7 @@ def detalle_discoteca_publica(request, id_discoteca):
             "resenas",
             "multimedia",
             "generos_musicales",
+            "catalogo_imagenes",
         ),
         pk=id_discoteca,
     )
@@ -186,6 +187,7 @@ def detalle_discoteca_publica(request, id_discoteca):
         "total_multimedia": len(multimedia_ordenada),
         "multimedia_destacada": portada,
         "multimedia_secundaria": multimedia_ordenada[1:4] if portada else multimedia_ordenada[:3],
+        "catalogo_imagenes": discoteca.catalogo_imagenes.all(),
         "resenas": resenas,
         "formulario_resena": ResenaForm(),
         "recomendaciones": obtener_recomendaciones(discoteca_base=discoteca, limite=4),

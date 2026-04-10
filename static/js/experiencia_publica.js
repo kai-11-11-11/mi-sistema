@@ -150,4 +150,55 @@ document.addEventListener("DOMContentLoaded", () => {
             intento.catch(() => {});
         }
     });
+
+    const overlay = document.getElementById("lightboxOverlay");
+    const lightboxImg = document.getElementById("lightboxImage");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+
+    const cerrarLightbox = () => {
+        if (!overlay) return;
+        overlay.classList.remove("is-open");
+        overlay.setAttribute("aria-hidden", "true");
+        if (lightboxImg) {
+            lightboxImg.removeAttribute("src");
+        }
+        if (lightboxCaption) {
+            lightboxCaption.textContent = "";
+        }
+    };
+
+    const abrirLightbox = (src, caption) => {
+        if (!overlay || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxCaption.textContent = caption || "";
+        overlay.classList.add("is-open");
+        overlay.setAttribute("aria-hidden", "false");
+    };
+
+    document.querySelectorAll("[data-lightbox]").forEach((elemento) => {
+        elemento.addEventListener("click", (event) => {
+            event.preventDefault();
+            const src = elemento.dataset.lightboxSrc || elemento.getAttribute("src");
+            if (!src) return;
+            const caption = elemento.dataset.lightboxCaption || elemento.getAttribute("alt") || "";
+            abrirLightbox(src, caption);
+        });
+    });
+
+    if (overlay) {
+        overlay.addEventListener("click", (event) => {
+            if (event.target === overlay) {
+                cerrarLightbox();
+            }
+        });
+        const botonCerrar = overlay.querySelector(".lightbox-close");
+        if (botonCerrar) {
+            botonCerrar.addEventListener("click", cerrarLightbox);
+        }
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                cerrarLightbox();
+            }
+        });
+    }
 });

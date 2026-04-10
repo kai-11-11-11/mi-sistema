@@ -20,6 +20,11 @@ urlpatterns = [
         views.editar_tipos_bebida_discoteca,
         name="tipos_bebida_discoteca",
     ),
+    path(
+        "discotecas/<int:id_discoteca>/catalogo/<int:id_imagen>/eliminar/",
+        views.eliminar_imagen_catalogo,
+        name="eliminar_imagen_catalogo",
+    ),
     path("discotecas/<int:id_discoteca>/eventos/nuevo/", views.crear_evento, name="crear_evento"),
     path(
         "discotecas/<int:id_discoteca>/eventos/<int:id_evento>/editar/",
@@ -59,4 +64,3 @@ urlpatterns = [
         name="establecer_portada",
     ),
 ]
-

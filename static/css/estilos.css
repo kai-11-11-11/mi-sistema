@@ -534,7 +534,7 @@ a {
 }
 
 .publico-section {
-    padding: 4.5rem 0;
+    padding: 3.2rem 0;
 }
 
 .publico-section-oscura {
@@ -548,7 +548,7 @@ a {
     justify-content: space-between;
     align-items: end;
     gap: 2rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.4rem;
 }
 
 .section-heading h2 {
@@ -597,7 +597,7 @@ a {
 .catalogo-card__media {
     position: relative;
     overflow: hidden;
-    min-height: 15rem;
+    min-height: 12rem;
     background: linear-gradient(135deg, #1a2536, #25354c);
 }
 
@@ -1802,13 +1802,13 @@ a {
 .multimedia-showcase {
     position: relative;
     overflow: hidden;
-    border-radius: var(--brand-radius-panel, 1.6rem);
+    border-radius: var(--brand-radius-panel, 1.2rem);
     box-shadow: var(--waso-shadow);
 }
 
 .multimedia-showcase-shell {
     display: grid;
-    gap: 1rem;
+    gap: 0.75rem;
 }
 
 .multimedia-showcase__head,
@@ -1831,8 +1831,8 @@ a {
 
 .multimedia-stage {
     position: relative;
-    min-height: 22rem;
-    border-radius: var(--brand-radius-panel, 1.6rem);
+    min-height: 18rem;
+    border-radius: var(--brand-radius-panel, 1.2rem);
     overflow: hidden;
     background:
         radial-gradient(circle at top right, color-mix(in srgb, var(--color-secundario) 22%, transparent), transparent 28%),
@@ -1850,7 +1850,7 @@ a {
 
 .multimedia-stage__media img,
 .multimedia-stage__media video {
-    min-height: 22rem;
+    min-height: 18rem;
     object-fit: cover;
 }
 
@@ -1862,7 +1862,7 @@ a {
 .multimedia-stage__overlay {
     position: absolute;
     inset: auto 0 0 0;
-    padding: 1.4rem;
+    padding: 1rem;
     background: linear-gradient(180deg, rgba(10, 16, 24, 0), rgba(10, 16, 24, 0.88) 62%);
     color: #fff;
 }
@@ -1925,8 +1925,8 @@ a {
 }
 
 .multimedia-storyboard {
-    padding: 1.45rem;
-    border-radius: var(--brand-radius-panel, 1.6rem);
+    padding: 1.1rem;
+    border-radius: var(--brand-radius-panel, 1.2rem);
     background:
         radial-gradient(circle at top right, color-mix(in srgb, var(--color-secundario) 12%, transparent), transparent 24%),
         color-mix(in srgb, var(--color-fondo) 84%, #ffffff 16%);
@@ -2837,6 +2837,46 @@ a {
     background:
         radial-gradient(circle at top right, color-mix(in srgb, var(--color-secundario) 10%, transparent), transparent 25%),
         color-mix(in srgb, var(--color-fondo) 84%, #ffffff 16%);
+    color: var(--color-texto, #212529);
+}
+
+.detalle-publico .catalogo-imagenes-publico-card {
+    border: 1px solid color-mix(in srgb, var(--color-primario) 18%, #dfe6ee 82%);
+    background:
+        radial-gradient(circle at top right, color-mix(in srgb, var(--color-secundario) 12%, transparent), transparent 28%),
+        color-mix(in srgb, var(--color-fondo) 78%, #ffffff 22%);
+}
+
+.detalle-publico .catalogo-imagenes-publico-card img {
+    background: color-mix(in srgb, var(--color-fondo) 88%, #0b1120 12%);
+}
+
+.detalle-publico .multimedia-showcase,
+.detalle-publico .multimedia-storyboard {
+    border: 1px solid color-mix(in srgb, var(--color-primario) 16%, #dfe6ee 84%);
+    background:
+        radial-gradient(circle at top right, color-mix(in srgb, var(--color-secundario) 12%, transparent), transparent 28%),
+        color-mix(in srgb, var(--color-fondo) 86%, #ffffff 14%);
+}
+
+.detalle-publico .multimedia-stage {
+    background:
+        radial-gradient(circle at top right, color-mix(in srgb, var(--color-secundario) 24%, transparent), transparent 30%),
+        linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--color-primario) 72%, #0d1420 28%),
+            color-mix(in srgb, var(--color-secundario) 66%, #101827 34%)
+        );
+}
+
+.detalle-publico .detalle-feature-card--musica {
+    background:
+        radial-gradient(circle at top right, color-mix(in srgb, var(--color-secundario) 24%, transparent), transparent 30%),
+        linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--color-primario) 74%, #0d1420 26%),
+            color-mix(in srgb, var(--color-secundario) 68%, #101827 32%)
+        );
 }
 
 .detalle-publico .detalle-stat {
@@ -2897,6 +2937,79 @@ a {
     background: rgba(255, 255, 255, 0.92);
 }
 
+/* === Marca aplicada a TODA la ficha publica === */
+.detalle-publico .section-heading h2,
+.detalle-publico .mini-heading h2,
+.detalle-publico .detalle-hero__title,
+.detalle-publico .detalle-info-list strong,
+.detalle-publico .reco-card h3,
+.detalle-publico .catalogo-card__body h3,
+.detalle-publico .galeria-card__caption {
+    color: var(--color-texto, #212529);
+}
+
+.detalle-publico .detalle-info-list span,
+.detalle-publico .catalogo-card__meta,
+.detalle-publico .detail-inline-meta,
+.detalle-publico .resena-card small,
+.detalle-publico .reco-metrics,
+.detalle-publico .detalle-mapa-copy {
+    color: color-mix(in srgb, var(--color-texto) 58%, #7d8999 42%);
+}
+
+.detalle-publico .catalogo-card--claro,
+.detalle-publico .reco-card,
+.detalle-publico .resena-card,
+.detalle-publico .galeria-card,
+.detalle-publico .ambient-surface--detalle {
+    border: 1px solid color-mix(in srgb, var(--color-primario) 18%, #dfe6ee 82%);
+    background:
+        linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--color-fondo) 92%, #ffffff 8%),
+            color-mix(in srgb, var(--color-fondo) 80%, #e8eef6 20%)
+        );
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--color-primario) 12%, transparent);
+}
+
+.detalle-publico .catalogo-card__media,
+.detalle-publico .night-card-fallback {
+    background:
+        radial-gradient(circle at top right, color-mix(in srgb, var(--color-secundario) 28%, rgba(255,255,255,0.18)), transparent 34%),
+        linear-gradient(135deg, color-mix(in srgb, var(--color-primario) 76%, #112031 24%), color-mix(in srgb, var(--color-secundario) 70%, #1c2635 30%));
+}
+
+.detalle-publico .reco-card {
+    border-left: 4px solid var(--color-primario);
+}
+
+.detalle-publico .resena-card {
+    border-left: 4px solid var(--color-secundario);
+}
+
+.detalle-publico .catalogo-imagenes-publico-card {
+    border: 1px solid color-mix(in srgb, var(--color-primario) 24%, #dfe6ee 76%);
+    background:
+        radial-gradient(circle at top right, color-mix(in srgb, var(--color-secundario) 18%, transparent), transparent 30%),
+        color-mix(in srgb, var(--color-fondo) 82%, #ffffff 18%);
+    box-shadow: 0 18px 40px color-mix(in srgb, var(--color-primario) 14%, transparent);
+}
+
+.detalle-publico .catalogo-imagenes-publico-card img {
+    background: color-mix(in srgb, var(--color-fondo) 92%, #0b1120 8%);
+}
+
+.detalle-publico .identidad-marquee {
+    border: 1px solid color-mix(in srgb, var(--color-primario) 24%, #dfe6ee 76%);
+    background:
+        linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--color-primario) 10%, transparent),
+            color-mix(in srgb, var(--color-secundario) 8%, transparent)
+        ),
+        color-mix(in srgb, var(--color-fondo) 88%, #ffffff 12%);
+}
+
 .detalle-publico .detalle-brandline {
     display: flex;
     align-items: center;
@@ -2950,7 +3063,7 @@ a {
 
 .detalle-publico .detalle-hero__imagen {
     width: 100%;
-    min-height: 20rem;
+    min-height: 16rem;
     object-fit: cover;
     border-radius: var(--brand-radius-hero, 2rem);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -3330,4 +3443,183 @@ ul.errorlist {
     .panel-danger-impacto {
         grid-template-columns: 1fr;
     }
+}
+
+.catalogo-imagenes-panel {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.catalogo-imagenes-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.catalogo-imagenes-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 0.75rem;
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.catalogo-imagenes-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.catalogo-imagenes-publico {
+    margin-top: 1.5rem;
+}
+
+.catalogo-imagenes-publico-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.detalle-grid-info--solo {
+    grid-template-columns: 1fr;
+}
+
+.detalle-feature-card--musica {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 64, 175, 0.85));
+    border-radius: 20px;
+    padding: 1.5rem;
+    color: #f8fafc;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+}
+
+.detalle-feature-card--musica span {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.detalle-feature-card--musica strong {
+    display: block;
+    font-size: 1.6rem;
+    margin-top: 0.4rem;
+}
+
+.detalle-feature-card--musica p {
+    margin: 0.6rem 0 0;
+    color: rgba(248, 250, 252, 0.85);
+}
+
+.catalogo-imagenes-publico-card {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #0b1120;
+}
+
+.catalogo-imagenes-publico-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    background: #0b1120;
+    display: block;
+}
+
+.catalogo-imagenes-publico-button,
+.multimedia-stage__button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 0;
+    width: 100%;
+    text-align: inherit;
+    cursor: zoom-in;
+}
+
+.catalogo-imagenes-publico-button img,
+.multimedia-stage__button img,
+.js-lightbox-thumb {
+    transition: transform 200ms ease, filter 200ms ease;
+}
+
+.catalogo-imagenes-publico-button:hover img,
+.multimedia-stage__button:hover img,
+.js-lightbox-thumb:hover {
+    transform: scale(1.02);
+    filter: brightness(1.05);
+}
+
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 10, 24, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+    z-index: 1055;
+}
+
+.lightbox-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lightbox-figure {
+    max-width: min(1100px, 92vw);
+    max-height: 86vh;
+    width: 100%;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+}
+
+.lightbox-figure img {
+    max-width: 100%;
+    max-height: 76vh;
+    border-radius: 18px;
+    background: #0b1120;
+    object-fit: contain;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.lightbox-figure figcaption {
+    color: rgba(248, 250, 252, 0.85);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 1.1rem;
+    background: rgba(248, 250, 252, 0.18);
+    color: #f8fafc;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.catalogo-imagenes-publico-card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+    background: #0f172a;
+}
+
+.catalogo-imagenes-publico-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
 }

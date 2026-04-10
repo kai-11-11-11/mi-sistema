@@ -1,4 +1,5 @@
 from django import forms
+from django.utils import timezone
 
 from config.formularios import FormularioBootstrapMixin
 from config.recursos import guardar_archivo_subido, validar_archivo_imagen
@@ -59,6 +60,20 @@ class PromocionForm(FormularioBootstrapMixin, forms.ModelForm):
     def clean_archivo_imagen(self):
         return validar_archivo_imagen(self.cleaned_data.get("archivo_imagen"))
 
+    def clean(self):
+        datos = super().clean()
+        inicio = datos.get("fecha_hora_inicio")
+        fin = datos.get("fecha_hora_fin")
+        ahora = timezone.now()
+
+        if inicio and inicio < ahora:
+            self.add_error("fecha_hora_inicio", "La fecha de inicio no puede ser anterior a hoy.")
+        if fin and fin < ahora:
+            self.add_error("fecha_hora_fin", "La fecha de fin no puede ser anterior a hoy.")
+        if inicio and fin and fin < inicio:
+            self.add_error("fecha_hora_fin", "La fecha de fin debe ser igual o posterior a la fecha de inicio.")
+
+        return datos
     def save(self, commit=True):
         promocion = super().save(commit=False)
         archivo_imagen = self.cleaned_data.get("archivo_imagen")

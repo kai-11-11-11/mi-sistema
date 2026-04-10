@@ -9,74 +9,65 @@
             <div class="row g-4 align-items-center">
                 <div class="col-lg-8">
                     <span class="section-kicker">Barra y consumo</span>
-                    <h1>Resume la propuesta de bebidas de {{ discoteca.nombre_discoteca }}</h1>
+                    <h1>Catalogo visual de bebidas de {{ discoteca.nombre_discoteca }}</h1>
                     <p>
-                        Ya no necesitas manejar una tabla o un catalogo entero. Aqui puedes escribir,
-                        en un solo campo, las bebidas o categorias que realmente quieres mostrar.
+                        Aqui solo subes imagenes reales de tu cartelera o menu de barra.
+                        Se mostraran en la pagina publica para que el visitante lo vea directo.
                     </p>
                 </div>
                 <div class="col-lg-4">
                     <div class="catalogo-parametrico-resumen">
-                        <span>Consejo practico</span>
-                        <strong>{{ bebidas_visual|length }}</strong>
-                        <small>elementos detectados desde tu texto actual.</small>
+                    <span>Catalogo</span>
+                    <strong>{{ total_catalogo|default:0 }}</strong>
+                    <small>imagen cargada.</small>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="row g-4">
-            <div class="col-lg-7">
-                <div class="card tarjeta-metrica border-0 h-100">
-                    <div class="card-body p-4 p-lg-5">
-                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
-                            <div>
-                                <span class="section-kicker">Campo unico</span>
-                                <h2 class="h3 fw-bold mt-2 mb-2">Escribe tu barra como la quieres mostrar</h2>
-                                <p class="text-muted mb-0">
-                                    Puedes poner una lista corta separada por comas o por lineas. La foto de la cartelera
-                                    o del menu de bebidas la sigues subiendo en Multimedia.
-                                </p>
-                            </div>
-                            <a class="btn btn-outline-secondary rounded-pill px-4" href="{% url 'panel:detalle_discoteca' discoteca.id_discoteca %}">Volver</a>
-                        </div>
-
-                        <form method="post">
-                            {% csrf_token %}
-                            {% include "componentes/formulario_seccionado.html" with formulario=formulario %}
-                            <div class="catalogo-parametrico-footer mt-4">
-                                <div>
-                                    <strong>Ejemplo recomendado</strong>
-                                    <p class="mb-0">Cerveza, whisky, vodka, ron, cocteles de la casa, shots y combos VIP.</p>
-                                </div>
-                                <button class="btn btn-primary btn-lg rounded-pill px-4" type="submit">Guardar barra</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-5">
+            <div class="col-lg-12">
                 <div class="catalogo-crear-card h-100">
-                    <span class="section-kicker">Vista previa</span>
-                    <h3>Asi se interpretara tu campo</h3>
-                    <p>
-                        El sistema toma lo que escribes, lo separa y lo muestra de forma mas atractiva en la pagina publica.
-                        Si quieres apoyar esto visualmente, sube la foto de tu cartelera en Multimedia.
-                    </p>
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+                        <div>
+                            <span class="section-kicker">Catalogo en imagenes</span>
+                            <h2 class="h3 fw-bold mt-2 mb-2">Sube tu cartelera real de barra</h2>
+                            <p class="text-muted mb-0">
+                                Solo imagenes. Maximo 10. El visitante las vera como parte del detalle publico.
+                            </p>
+                        </div>
+                        <a class="btn btn-outline-secondary rounded-pill px-4" href="{% url 'panel:detalle_discoteca' discoteca.id_discoteca %}">Volver</a>
+                    </div>
 
-                    {% if bebidas_visual %}
-                        <div class="night-card-tags mt-3 mb-3">
-                            {% for item in bebidas_visual %}
-                                <span>{{ item.nombre }}</span>
-                            {% endfor %}
+                    <div class="catalogo-imagenes-panel">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <strong>Imagen del catalogo</strong>
+                            <span class="text-muted">{{ total_catalogo|default:0 }}/1</span>
                         </div>
-                        {% include "componentes/catalogo_visual_grid.html" with items=bebidas_visual badge="Barra" empty_message="Aun no hay bebidas cargadas." clase_grid="catalogo-visual-grid--compacto" clase_tarjeta="catalogo-visual-card--compacta" %}
-                    {% else %}
-                        <div class="ambient-empty mb-0">
-                            Aun no escribiste bebidas para esta discoteca. Cuando guardes, aqui veras la vista previa.
-                        </div>
-                    {% endif %}
+
+                        <form method="post" enctype="multipart/form-data" class="mb-3">
+                            {% csrf_token %}
+                            <input type="hidden" name="accion" value="subir_catalogo">
+                            {% include "componentes/formulario_seccionado.html" with formulario=formulario_catalogo %}
+                            <button class="btn btn-outline-primary w-100" type="submit">Subir imagenes</button>
+                        </form>
+
+                        {% if imagenes_catalogo %}
+                            <div class="catalogo-imagenes-grid">
+                                {% for imagen in imagenes_catalogo %}
+                                    <div class="catalogo-imagenes-card">
+                                        <img src="{{ imagen.url_imagen }}" alt="Catalogo {{ forloop.counter }}">
+                                        <form method="post" action="{% url 'panel:eliminar_imagen_catalogo' discoteca.id_discoteca imagen.id_imagen_catalogo %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm btn-outline-danger w-100">Eliminar</button>
+                                        </form>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="ambient-empty">Todavia no subiste imagenes del catalogo.</div>
+                        {% endif %}
+                    </div>
                 </div>
             </div>
         </div>

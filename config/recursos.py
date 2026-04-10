@@ -1,5 +1,7 @@
 import re
 import mimetypes
+import urllib.error
+import urllib.request
 from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, unquote, urlparse
 
@@ -183,9 +185,27 @@ def _detectar_zona(partes, ciudad):
     return ""
 
 
+def _expandir_enlace_corto(enlace):
+    if not enlace:
+        return enlace
+
+    enlace = enlace.strip()
+    if "maps.app.goo.gl" not in enlace.lower():
+        return enlace
+
+    try:
+        req = urllib.request.Request(enlace, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=6) as respuesta:
+            return respuesta.geturl() or enlace
+    except (urllib.error.URLError, urllib.error.HTTPError, ValueError):
+        return enlace
+
+
 def extraer_datos_google_maps(enlace):
-    consulta = _obtener_consulta_google_maps(enlace)
-    latitud, longitud = extraer_coordenadas_google_maps(enlace)
+    enlace_original = enlace or ""
+    enlace_expandido = _expandir_enlace_corto(enlace_original)
+    consulta = _obtener_consulta_google_maps(enlace_expandido)
+    latitud, longitud = extraer_coordenadas_google_maps(enlace_expandido)
 
     if not consulta and not (latitud and longitud):
         return {
@@ -196,7 +216,7 @@ def extraer_datos_google_maps(enlace):
             "referencia": "",
             "latitud": latitud,
             "longitud": longitud,
-            "es_enlace_corto": "maps.app.goo.gl" in (enlace or "").lower(),
+            "es_enlace_corto": "maps.app.goo.gl" in (enlace_original or "").lower(),
         }
 
     partes = [parte.strip() for parte in consulta.split(",") if parte.strip()]
@@ -221,7 +241,7 @@ def extraer_datos_google_maps(enlace):
         "referencia": referencia,
         "latitud": latitud,
         "longitud": longitud,
-        "es_enlace_corto": "maps.app.goo.gl" in (enlace or "").lower(),
+        "es_enlace_corto": "maps.app.goo.gl" in (enlace_original or "").lower(),
     }
 
 

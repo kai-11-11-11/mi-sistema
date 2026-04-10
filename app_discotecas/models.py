@@ -266,3 +266,22 @@ class MultimediaDiscoteca(models.Model):
             MultimediaDiscoteca.objects.filter(discoteca=self.discoteca).exclude(
                 id_multimedia=self.id_multimedia
             ).update(es_portada=False)
+
+
+class ImagenCatalogoDiscoteca(models.Model):
+    id_imagen_catalogo = models.AutoField(primary_key=True)
+    discoteca = models.ForeignKey(
+        Discoteca,
+        on_delete=models.CASCADE,
+        db_column="id_discoteca",
+        related_name="catalogo_imagenes",
+    )
+    url_imagen = models.CharField(max_length=255)
+    orden_visualizacion = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        db_table = "catalogo_imagenes_discoteca"
+        ordering = ["orden_visualizacion", "id_imagen_catalogo"]
+
+    def __str__(self):
+        return f"Catalogo {self.discoteca.nombre_discoteca} #{self.id_imagen_catalogo}"

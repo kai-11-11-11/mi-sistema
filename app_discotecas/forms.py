@@ -2,6 +2,7 @@ import re
 
 from django import forms
 
+
 from config.formularios import FormularioBootstrapMixin
 from config.recursos import (
     extraer_datos_google_maps,
@@ -16,7 +17,12 @@ from config.validadores import (
     validar_solo_letras,
 )
 
-from .models import ConfiguracionPaginaDiscoteca, Discoteca, GeneroMusical, MultimediaDiscoteca
+from .models import (
+    ConfiguracionPaginaDiscoteca,
+    Discoteca,
+    GeneroMusical,
+    MultimediaDiscoteca,
+)
 
 
 def normalizar_nombre_catalogo(valor):
@@ -427,6 +433,31 @@ class GestionarTiposBebidaForm(FormularioBootstrapMixin, forms.Form):
             vistos.add(clave)
             fragmentos.append(limpio)
         return ", ".join(fragmentos)
+
+
+class CatalogoImagenesForm(FormularioBootstrapMixin, forms.Form):
+    secciones_config = [
+        {
+            "titulo": "Catalogo en imagenes",
+            "descripcion": "Sube una o varias imagenes con la cartelera real de bebidas o promociones de barra.",
+            "campos": [("imagenes_catalogo", 12)],
+        }
+    ]
+
+    imagenes_catalogo = forms.FileField(
+        label="Imagen del catalogo (maximo 1)",
+        required=False,
+        help_text="Puedes subir solo 1 imagen. Formatos permitidos: JPG, PNG, WEBP, GIF, AVIF o SVG.",
+        widget=forms.ClearableFileInput(attrs={"accept": "image/*,.jpg,.jpeg,.png,.webp,.gif,.avif,.svg"}),
+    )
+
+    def clean_imagenes_catalogo(self):
+        archivo = self.files.get("imagenes_catalogo")
+        if not archivo:
+            return []
+
+        validar_archivo_imagen(archivo)
+        return [archivo]
 
 
 class NuevoGeneroCatalogoForm(FormularioBootstrapMixin, forms.ModelForm):

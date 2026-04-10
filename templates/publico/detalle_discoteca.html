@@ -54,13 +54,10 @@
                         <a class="btn btn-brand-ghost btn-lg" href="#resenas">Leer resenas</a>
                     </div>
 
-                    {% if generos_visual or bebidas_visual %}
+                    {% if generos_visual %}
                         <div class="detalle-vibe-pills">
                             {% for item in generos_visual|slice:":3" %}
                                 <span class="detalle-vibe-pill">{{ item.nombre }}</span>
-                            {% endfor %}
-                            {% for item in bebidas_visual|slice:":2" %}
-                                <span class="detalle-vibe-pill detalle-vibe-pill--secundaria">{{ item.nombre }}</span>
                             {% endfor %}
                         </div>
                     {% endif %}
@@ -132,7 +129,7 @@
             </div>
         {% endif %}
 
-        {% if generos_visual or bebidas_visual %}
+        {% if generos_visual %}
             <div class="identidad-marquee my-4" data-reveal="up">
                 <div class="identidad-marquee__copy">
                     <span class="section-kicker section-kicker--brand">Experiencia destacada</span>
@@ -147,14 +144,8 @@
                         {% for item in generos_visual %}
                             <span class="identidad-pill identidad-pill--genero">{{ item.nombre }}</span>
                         {% endfor %}
-                        {% for item in bebidas_visual %}
-                            <span class="identidad-pill identidad-pill--bebida">{{ item.nombre }}</span>
-                        {% endfor %}
                         {% for item in generos_visual %}
                             <span class="identidad-pill identidad-pill--genero">{{ item.nombre }}</span>
-                        {% endfor %}
-                        {% for item in bebidas_visual %}
-                            <span class="identidad-pill identidad-pill--bebida">{{ item.nombre }}</span>
                         {% endfor %}
                     </div>
                 </div>
@@ -174,7 +165,7 @@
                     </p>
 
                     <div class="row g-3 mb-4">
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <div class="detalle-feature-card detalle-feature-card--musica">
                                 <span>Sonido protagonista</span>
                                 <strong>
@@ -187,31 +178,39 @@
                                 <p>Desde estilos comerciales hasta propuestas mas personalizadas para una pista con identidad.</p>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="detalle-feature-card detalle-feature-card--barra">
-                                <span>Barra destacada</span>
-                                <strong>
-                                    {% if bebidas_visual %}
-                                        {{ bebidas_visual|length }} bebida{{ bebidas_visual|length|pluralize }}
-                                    {% else %}
-                                        Sin barra definida
-                                    {% endif %}
-                                </strong>
-                                <p>Resumen rapido de la barra, con apoyo visual en la galeria si la discoteca subio foto de su cartelera.</p>
-                            </div>
-                        </div>
                     </div>
 
-                    <div class="detalle-grid-info">
+                    <div class="detalle-grid-info detalle-grid-info--solo">
                         <div>
                             <h3 class="mb-3">Generos musicales</h3>
                             {% include "componentes/catalogo_visual_grid.html" with items=generos_visual badge="Genero" empty_message="Esta discoteca aun no definio sus generos principales." clase_grid="catalogo-visual-grid--compacto" clase_tarjeta="catalogo-visual-card--compacta" %}
                         </div>
-                        <div>
-                            <h3 class="mb-3">Barra y bebidas</h3>
-                            {% include "componentes/catalogo_visual_grid.html" with items=bebidas_visual badge="Barra" empty_message="Esta discoteca aun no definio su barra destacada." clase_grid="catalogo-visual-grid--compacto" clase_tarjeta="catalogo-visual-card--compacta" %}
-                        </div>
                     </div>
+
+                    {% if catalogo_imagenes %}
+                        <div class="catalogo-imagenes-publico" data-reveal="up">
+                            <div class="mini-heading">
+                                <span class="section-kicker section-kicker--brand">Cartelera visual</span>
+                                <h3>Asi se ve el catalogo real de barra</h3>
+                            </div>
+                            <div class="catalogo-imagenes-publico-grid">
+                                {% for imagen in catalogo_imagenes %}
+                                    <div class="catalogo-imagenes-publico-card">
+                                        <button
+                                            type="button"
+                                            class="catalogo-imagenes-publico-button"
+                                            data-lightbox
+                                            data-lightbox-src="{{ imagen.url_imagen }}"
+                                            data-lightbox-caption="Catalogo de {{ discoteca.nombre_discoteca }}"
+                                            aria-label="Ver catalogo en grande"
+                                        >
+                                            <img src="{{ imagen.url_imagen }}" alt="Catalogo de {{ discoteca.nombre_discoteca }}">
+                                        </button>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
                 </div>
             </div>
 
@@ -389,7 +388,16 @@
                                                 <article class="multimedia-stage">
                                                     <div class="multimedia-stage__media">
                                                         {% if item.tipo_multimedia == 'imagen' %}
-                                                            <img src="{{ item.url_multimedia }}" alt="{{ item.titulo_multimedia }}" class="img-fluid">
+                                                            <button
+                                                                type="button"
+                                                                class="multimedia-stage__button"
+                                                                data-lightbox
+                                                                data-lightbox-src="{{ item.url_multimedia }}"
+                                                                data-lightbox-caption="{{ item.titulo_multimedia }}"
+                                                                aria-label="Ver imagen en grande"
+                                                            >
+                                                                <img src="{{ item.url_multimedia }}" alt="{{ item.titulo_multimedia }}" class="img-fluid">
+                                                            </button>
                                                         {% elif item.es_video_embed %}
                                                             <div class="ratio ratio-16x9">
                                                                 <iframe
@@ -477,7 +485,14 @@
                                             >
                                                 <div class="multimedia-story-card__thumb">
                                                     {% if item.tipo_multimedia == 'imagen' %}
-                                                        <img src="{{ item.url_multimedia }}" alt="{{ item.titulo_multimedia }}">
+                                                        <img
+                                                            src="{{ item.url_multimedia }}"
+                                                            alt="{{ item.titulo_multimedia }}"
+                                                            class="js-lightbox-thumb"
+                                                            data-lightbox
+                                                            data-lightbox-src="{{ item.url_multimedia }}"
+                                                            data-lightbox-caption="{{ item.titulo_multimedia }}"
+                                                        >
                                                     {% elif item.es_video_archivo %}
                                                         <video class="multimedia-story-card__video" muted autoplay loop playsinline preload="metadata">
                                                             <source src="{{ item.url_multimedia }}">
@@ -522,7 +537,7 @@
             </div>
         {% endif %}
 
-        <div class="row g-4 my-4">
+            <div class="row g-4 my-4">
             <div class="col-lg-6" data-reveal="up">
                 <div class="ambient-surface ambient-surface--detalle h-100">
                     <div class="mini-heading">
@@ -606,4 +621,12 @@
         </div>
     </div>
 </section>
+
+<div class="lightbox-overlay" id="lightboxOverlay" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Cerrar">Cerrar</button>
+    <figure class="lightbox-figure">
+        <img id="lightboxImage" alt="Vista ampliada">
+        <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+</div>
 {% endblock %}
