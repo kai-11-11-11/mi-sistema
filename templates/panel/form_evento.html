@@ -9,7 +9,7 @@
             <div class="col-xl-8">
                 <div class="card tarjeta-metrica">
                     <div class="card-body p-4">
-                        <h1 class="h3 fw-bold mb-3">{% if evento %}Editar evento{% else %}Nuevo evento{% endif %}</h1>
+                        <h1 class="h3 fw-bold mb-3">{% if evento %}Editar evento{% else %}Nuevo evento{% endif %} {% include "componentes/help_dueno.html" with texto="Completa el título, fechas e imagen. No se permiten fechas pasadas." %}</h1>
                         {% if evento and evento.url_imagen_evento %}
                             <div class="mb-4">
                                 <div class="small text-muted mb-2">Imagen actual del evento</div>

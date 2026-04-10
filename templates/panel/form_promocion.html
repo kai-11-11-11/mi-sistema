@@ -9,7 +9,7 @@
             <div class="col-xl-8">
                 <div class="card tarjeta-metrica">
                     <div class="card-body p-4">
-                        <h1 class="h3 fw-bold mb-3">{% if promocion %}Editar promoción{% else %}Nueva promoción{% endif %}</h1>
+                        <h1 class="h3 fw-bold mb-3">{% if promocion %}Editar promoción{% else %}Nueva promoción{% endif %} {% include "componentes/help_dueno.html" with texto="Define vigencia y sube una imagen clara. No se permiten fechas pasadas." %}</h1>
                         {% if promocion and promocion.url_imagen_promocion %}
                             <div class="mb-4">
                                 <div class="small text-muted mb-2">Imagen actual de la promocion</div>

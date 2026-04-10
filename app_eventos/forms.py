@@ -39,20 +39,19 @@ class EventoForm(FormularioBootstrapMixin, forms.ModelForm):
             "precio_evento": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
         }
 
+    def _minimo_datetime_local(self):
+        hoy = timezone.localdate()
+        return f"{hoy.isoformat()}T00:00"
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        minimo = self._minimo_datetime_local()
+        self.fields["fecha_hora_inicio"].widget.attrs["min"] = minimo
+        self.fields["fecha_hora_fin"].widget.attrs["min"] = minimo
         self.fields["titulo_evento"].widget.attrs.setdefault("placeholder", "Ej. Noche de reggaeton, fiesta blanca, after office")
         self.fields["titulo_evento"].widget.attrs["pattern"] = "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]+"
         self.fields["artista_invitado"].widget.attrs.setdefault("placeholder", "Opcional")
         self.fields["artista_invitado"].widget.attrs["pattern"] = "[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\\s]+"
-
-    def clean(self):
-        datos = super().clean()
-        inicio = datos.get("fecha_hora_inicio")
-        fin = datos.get("fecha_hora_fin")
-        if inicio and fin and fin <= inicio:
-            self.add_error("fecha_hora_fin", "La fecha y hora final debe ser posterior al inicio.")
-        return datos
 
     def clean_titulo_evento(self):
         return validar_alfanumerico_simple(self.cleaned_data["titulo_evento"], "Titulo del evento")
@@ -70,13 +69,13 @@ class EventoForm(FormularioBootstrapMixin, forms.ModelForm):
         datos = super().clean()
         inicio = datos.get("fecha_hora_inicio")
         fin = datos.get("fecha_hora_fin")
-        ahora = timezone.now()
+        hoy = timezone.localdate()
 
-        if inicio and inicio < ahora:
+        if inicio and inicio.date() < hoy:
             self.add_error("fecha_hora_inicio", "La fecha de inicio no puede ser anterior a hoy.")
-        if fin and fin < ahora:
+        if fin and fin.date() < hoy:
             self.add_error("fecha_hora_fin", "La fecha de fin no puede ser anterior a hoy.")
-        if inicio and fin and fin < inicio:
+        if inicio and fin and fin <= inicio:
             self.add_error("fecha_hora_fin", "La fecha de fin debe ser igual o posterior a la fecha de inicio.")
 
         return datos

@@ -36,7 +36,7 @@
                 <div class="auth-card">
                     {% if paso_actual == "restablecimiento" %}
                         <span class="section-kicker">Paso 2</span>
-                        <h2>Nueva contrasena</h2>
+                        <h2>Nueva contrasena {% include "componentes/help_dueno.html" with texto="Define una nueva contraseña segura para recuperar tu acceso." %}</h2>
                         <p class="text-muted">
                             {% if dueno_restablecimiento %}
                                 Cuenta verificada para <strong>{{ dueno_restablecimiento.correo }}</strong>.
@@ -51,7 +51,7 @@
                         </form>
                     {% else %}
                         <span class="section-kicker">Paso 1</span>
-                        <h2>Verifica tu cuenta</h2>
+                        <h2>Verifica tu cuenta {% include "componentes/help_dueno.html" with texto="Ingresa correo y teléfono registrados para validar tu identidad." %}</h2>
                         <p class="text-muted">
                             Usa el correo y el telefono con el que registraste tu cuenta de dueño.
                         </p>

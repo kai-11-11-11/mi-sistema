@@ -290,13 +290,22 @@
                         <h2>Eventos de esta discoteca</h2>
                     </div>
                 </div>
-                <div class="row g-4">
+                <div class="row g-4 detalle-cards-grid">
                     {% for evento in eventos %}
                         <div class="col-md-6" data-reveal="up">
-                            <article class="catalogo-card catalogo-card--claro">
+                            <article class="catalogo-card catalogo-card--claro detalle-card">
                                 <div class="catalogo-card__media">
                                     {% if evento.url_imagen_evento %}
-                                        <img src="{{ evento.url_imagen_evento }}" alt="{{ evento.titulo_evento }}" class="imagen-card">
+                                        <button
+                                            type="button"
+                                            class="catalogo-card__media-button"
+                                            data-lightbox
+                                            data-lightbox-src="{{ evento.url_imagen_evento }}"
+                                            data-lightbox-caption="{{ evento.titulo_evento }}"
+                                            aria-label="Ver evento en grande"
+                                        >
+                                            <img src="{{ evento.url_imagen_evento }}" alt="{{ evento.titulo_evento }}" class="imagen-card">
+                                        </button>
                                     {% else %}
                                         <div class="night-card-fallback">{{ evento.titulo_evento|slice:":1" }}</div>
                                     {% endif %}
@@ -329,13 +338,22 @@
                         <h2>Promociones disponibles</h2>
                     </div>
                 </div>
-                <div class="row g-4">
+                <div class="row g-4 detalle-cards-grid">
                     {% for promocion in promociones %}
                         <div class="col-md-6" data-reveal="up">
-                            <article class="catalogo-card catalogo-card--claro">
+                            <article class="catalogo-card catalogo-card--claro detalle-card">
                                 <div class="catalogo-card__media">
                                     {% if promocion.url_imagen_promocion %}
-                                        <img src="{{ promocion.url_imagen_promocion }}" alt="{{ promocion.titulo_promocion }}" class="imagen-card">
+                                        <button
+                                            type="button"
+                                            class="catalogo-card__media-button"
+                                            data-lightbox
+                                            data-lightbox-src="{{ promocion.url_imagen_promocion }}"
+                                            data-lightbox-caption="{{ promocion.titulo_promocion }}"
+                                            aria-label="Ver promocion en grande"
+                                        >
+                                            <img src="{{ promocion.url_imagen_promocion }}" alt="{{ promocion.titulo_promocion }}" class="imagen-card">
+                                        </button>
                                     {% else %}
                                         <div class="night-card-fallback">{{ promocion.titulo_promocion|slice:":1" }}</div>
                                     {% endif %}
@@ -622,11 +640,4 @@
     </div>
 </section>
 
-<div class="lightbox-overlay" id="lightboxOverlay" aria-hidden="true">
-    <button class="lightbox-close" type="button" aria-label="Cerrar">Cerrar</button>
-    <figure class="lightbox-figure">
-        <img id="lightboxImage" alt="Vista ampliada">
-        <figcaption id="lightboxCaption"></figcaption>
-    </figure>
-</div>
 {% endblock %}

@@ -12,7 +12,7 @@
                         <div class="col-lg-5">
                             <div class="panel-danger-aside h-100">
                                 <span class="section-kicker section-kicker--light">Accion sensible</span>
-                                <h1>{{ titulo_confirmacion|default:"Confirmar eliminacion" }}</h1>
+                                <h1>{{ titulo_confirmacion|default:"Confirmar eliminacion" }} {% include "componentes/help_dueno.html" with texto="Esta acción es permanente. Revisa el impacto antes de confirmar." %}</h1>
                                 <p>{{ mensaje_confirmacion|default:"Estas a punto de eliminar este elemento del sistema." }}</p>
 
                                 <div class="panel-danger-object">

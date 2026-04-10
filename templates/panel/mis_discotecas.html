@@ -8,7 +8,7 @@
         <div class="panel-listado-header mb-4">
             <div>
                 <span class="section-kicker">Gestion principal</span>
-                <h1 class="mb-2">Mis discotecas</h1>
+                <h1 class="mb-2">Mis discotecas {% include "componentes/help_dueno.html" with texto="Gestiona tus discotecas: abre el panel, edita datos o elimina si es necesario." %}</h1>
                 <p class="text-muted mb-0">Administra, edita o elimina las discotecas que pertenecen a tu cuenta.</p>
             </div>
             <a class="btn btn-primary btn-lg rounded-pill px-4" href="{% url 'panel:crear_discoteca' %}">Nueva discoteca</a>

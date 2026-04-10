@@ -8,7 +8,7 @@
         <div class="panel-hero-discoteca p-4 p-lg-5 mb-4">
             <div class="row align-items-center g-3">
                 <div class="col-lg-8">
-                    <h1 class="display-6 fw-bold mb-2">{{ discoteca.nombre_discoteca }}</h1>
+                    <h1 class="display-6 fw-bold mb-2">{{ discoteca.nombre_discoteca }} {% include "componentes/help_dueno.html" with texto="Panel principal de la discoteca: aquí gestionas eventos, promos, multimedia y personalización." %}</h1>
                     <p class="mb-3">{{ discoteca.ciudad }} | {{ discoteca.zona }} | {{ discoteca.direccion }}</p>
                     <div class="d-flex flex-wrap gap-2">
                         <a class="btn btn-warning btn-sm" href="{% url 'publico:detalle_discoteca' discoteca.id_discoteca %}">Ver página pública</a>

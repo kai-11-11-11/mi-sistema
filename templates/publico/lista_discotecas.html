@@ -149,7 +149,7 @@
                         </div>
                     {% endif %}
 
-                    <div class="row g-4">
+                    <div class="row g-4 catalogo-grid-compact">
                         {% for discoteca in discotecas %}
                             <div class="col-md-6" data-reveal="up">
                                 <article
@@ -166,7 +166,16 @@
                                     <div class="catalogo-card__media">
                                         {% if discoteca.url_logo %}
                                             <div class="brand-stage">
-                                                <img src="{{ discoteca.url_logo }}" alt="{{ discoteca.nombre_discoteca }}" class="brand-stage__media">
+                                                <button
+                                                    type="button"
+                                                    class="catalogo-card__media-button"
+                                                    data-lightbox
+                                                    data-lightbox-src="{{ discoteca.url_logo }}"
+                                                    data-lightbox-caption="{{ discoteca.nombre_discoteca }}"
+                                                    aria-label="Ver imagen en grande"
+                                                >
+                                                    <img src="{{ discoteca.url_logo }}" alt="{{ discoteca.nombre_discoteca }}" class="brand-stage__media">
+                                                </button>
                                             </div>
                                         {% else %}
                                             <div class="night-card-fallback">{{ discoteca.nombre_discoteca|slice:":1" }}</div>

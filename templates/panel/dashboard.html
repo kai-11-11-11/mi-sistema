@@ -7,7 +7,7 @@
     <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
             <div>
-                <h1 class="h2 fw-bold mb-1">Dashboard del dueño</h1>
+                <h1 class="h2 fw-bold mb-1">Dashboard del dueño {% include "componentes/help_dueno.html" with texto="Aquí ves el resumen general de tus discotecas, eventos, promos, visitas y reseñas." %}</h1>
                 <p class="text-muted mb-0">Resumen general de tus discotecas, eventos, promociones, visitas y reseñas.</p>
             </div>
             <a class="btn btn-primary" href="{% url 'panel:crear_discoteca' %}">Nueva discoteca</a>
@@ -103,4 +103,3 @@
     </div>
 </section>
 {% endblock %}
-

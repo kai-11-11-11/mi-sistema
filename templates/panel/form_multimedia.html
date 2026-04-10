@@ -11,7 +11,7 @@
                     <div class="card-body p-4 p-lg-5">
                         <div class="mb-4">
                             <span class="section-kicker">Galeria de evidencia</span>
-                            <h1 class="h2 fw-bold mt-2 mb-2">{% if multimedia %}Editar multimedia{% else %}Nuevo recurso multimedia{% endif %}</h1>
+                            <h1 class="h2 fw-bold mt-2 mb-2">{% if multimedia %}Editar multimedia{% else %}Nuevo recurso multimedia{% endif %} {% include "componentes/help_dueno.html" with texto="Sube fotos o videos que muestren el ambiente real de tu discoteca." %}</h1>
                             <p class="text-muted mb-0">
                                 Esta seccion muestra al visitante como se ve realmente la discoteca:
                                 pista, DJ, ambiente, luces, barra y momentos que le dan confianza para asistir.
